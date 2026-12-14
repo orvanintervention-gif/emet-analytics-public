@@ -31,7 +31,7 @@ class OrvaleadPortfolioTest extends TestCase
             'vérifie qui les dirige au registre officiel',
             'Le code d’Orvalead n’est pas publié et l’outil n’a pas de démonstration publique.',
             'données entièrement fictives',
-            'du 7 au 10 décembre 2026',
+            'nous ne publions jamais leurs coordonnées réelles',
             '54 000',
             '10 700',
             '>401<',

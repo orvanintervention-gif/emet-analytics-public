@@ -13,7 +13,7 @@
         .orvalead-page .orvalead-shot figcaption{padding:12px 16px 14px;color:#354052;background:#F8F5EE;font-size:12px;line-height:1.55}
         .orvalead-page .orvalead-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
         .orvalead-page .orvalead-mobile-row{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:28px}
-        .orvalead-page .orvalead-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+        .orvalead-page .orvalead-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         .orvalead-page .orvalead-figure-value{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;margin:0 0 4px}
         .orvalead-page .orvalead-private{font-size:.92rem}
         @media (max-width:900px){.orvalead-page .orvalead-gallery,.orvalead-page .orvalead-mobile-row{grid-template-columns:minmax(0,1fr)}.orvalead-page .orvalead-figures{grid-template-columns:repeat(2,minmax(0,1fr))}.orvalead-page .orvalead-mobile-row .orvalead-shot{max-width:320px}}
@@ -26,7 +26,7 @@
             <p class="page-lead">Orvalead repère les entreprises qui ont un besoin daté en ce moment, vérifie qui les dirige au registre officiel, rassemble les moyens de le joindre avec leur source et leur date, puis les classe pour qu’une équipe commerciale appelle les bonnes personnes en premier.</p>
             <p>L’IA propose, l’humain confirme : l’agent prépare une recherche et en affiche le coût, mais rien n’est lancé, aucun appel ni aucun e-mail ne part sans un clic de validation.</p>
             <div class="project-actions"><a class="button button-gold" href="{{ route('requests.create.project') }}">Parler d’un outil de prospection</a><span>Code privé · captures du mode démonstration</span></div>
-            <p class="offer-disclaimer orvalead-private">Le code d’Orvalead n’est pas publié et l’outil n’a pas de démonstration publique. Les écrans ci-dessous sont des captures réelles de son mode démonstration, avec des données entièrement fictives (entreprises, personnes, numéros et adresses).</p>
+            <p class="offer-disclaimer orvalead-private">Le code d’Orvalead n’est pas publié et l’outil n’a pas de démonstration publique. Les écrans ci-dessous sont des captures réelles de son mode démonstration, avec des données entièrement fictives (entreprises, personnes, numéros et adresses). Pourquoi&nbsp;? Orvalead travaille sur de vraies entreprises et de vrais dirigeants&nbsp;: nous ne publions jamais leurs coordonnées réelles sur ce site.</p>
         </div>
         <figure class="orvalead-shot">
             <img src="{{ asset('images/orvalead-leads-du-jour.webp') }}" alt="Capture d’Orvalead en mode démonstration : les nouveaux leads du jour, avec le dirigeant, ses coordonnées, leur origine datée et leur livrabilité" width="1440" height="900" fetchpriority="high" decoding="async">
@@ -86,7 +86,7 @@
                 </figure>
                 <div class="content-card">
                     <h3>Ce que montrent ces captures</h3>
-                    <p>Toutes les captures viennent du mode démonstration d’Orvalead. Les entreprises, les dirigeants, les numéros (+33 6 00 00…) et les adresses (domaines « exemple.fr ») sont fictifs. Les noms des fournisseurs de données sont volontairement masqués.</p>
+                    <p>En usage réel, Orvalead trouve de vraies entreprises, leurs vrais dirigeants et leurs vrais moyens de contact (téléphone, e-mail, site, profil professionnel), chacun avec sa source. Montrer ces données ici reviendrait à diffuser publiquement les coordonnées de personnes qui ne l’ont pas demandé. C’est pour cette seule raison que toutes les captures viennent du mode démonstration&nbsp;: entreprises, dirigeants, numéros (+33 6 00 00…) et adresses (domaines « exemple.fr ») y sont inventés. Les noms des fournisseurs de données sont aussi masqués.</p>
                 </div>
             </div>
             <div class="orvalead-mobile-row">
@@ -105,14 +105,13 @@
     <section class="section shell" id="construction" aria-labelledby="orvalead-build-title">
         <div class="section-heading">
             <p class="eyebrow">Comment il a été construit · comptage du 14/12/2026</p>
-            <h2 id="orvalead-build-title">Construit en quatre jours,<br><em>vérifié par plus de 400 tests.</em></h2>
-            <p>D’après l’historique de son code, Orvalead a été construit du 7 au 10 décembre 2026, puis renforcé le 14 décembre par une passe de sécurité complète avant publication. Il a été conçu et piloté par le fondateur d’ÉMET, avec sa machine d’agents IA : un exécutant écrit le code, un contrôleur indépendant le relit, et les tests le vérifient.</p>
+            <h2 id="orvalead-build-title">Construit avec méthode,<br><em>vérifié par plus de 400 tests.</em></h2>
+            <p>Avant d’être présenté ici, Orvalead a reçu une passe de sécurité complète. Il a été conçu et piloté par le fondateur d’ÉMET, avec sa machine d’agents IA : un exécutant écrit le code, un contrôleur indépendant le relit, et les tests le vérifient.</p>
         </div>
         <div class="orvalead-figures">
             <article class="content-card"><p class="orvalead-figure-value">54&nbsp;000</p><h3>lignes de code (environ)</h3><p>Interface et moteur, sans les bibliothèques externes.</p></article>
             <article class="content-card"><p class="orvalead-figure-value">10&nbsp;700</p><h3>lignes de tests (environ)</h3><p>Écrites à côté du code pour en vérifier le comportement.</p></article>
             <article class="content-card"><p class="orvalead-figure-value">401</p><h3>tests automatiques réussis</h3><p>120 tests de l’interface, 18 parcours dans un vrai navigateur et 263 tests du moteur.</p></article>
-            <article class="content-card"><p class="orvalead-figure-value">4&nbsp;jours</p><h3>de construction</h3><p>Du premier enregistrement du code, le 07/12/2026, au 10/12/2026.</p></article>
         </div>
         <div class="orvan-technical-grid">
             <article class="content-card"><span class="benefit-number">01</span><h3>Interface</h3><p>Next.js, React et TypeScript. Chaque entrée est validée côté serveur ; l’agent IA passe par des outils définis et des plafonds de dépense réservés avant chaque appel.</p></article>
