@@ -1,0 +1,1 @@
+La mise en place de la connexion nécessaire à l’une des trois fonctions est incluse lorsque le service visé dispose d’une API. L’utilisation de cette API (abonnement, commissions, consommation) est facturée par son fournisseur, à son prix, et reste à votre charge. Les services sans API et les intégrations entre plusieurs logiciels sont étudiés et chiffrés séparément.

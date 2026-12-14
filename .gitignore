@@ -1,0 +1,39 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets et environnements : jamais dans le dépôt.
+.env
+.env.*
+!/application/.env.example
+*.pem
+*.key
+auth.json
+
+# Outils d'IA et éditeurs
+.claude/
+.agents/
+.codex/
+.serena/
+.cursor/
+.idea/
+.vscode/
+
+# Dépendances et fichiers générés
+/application/vendor/
+/application/node_modules/
+/application/public/build/
+/application/public/hot
+/application/public/storage
+/application/bootstrap/cache/*.php
+/application/.phpunit.cache
+/application/.phpunit.result.cache
+
+# Bases de données et sauvegardes
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.bak
+*.backup
+*.log

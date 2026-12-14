@@ -1,0 +1,19 @@
+/* Annonce du Générateur ÉMET (07/12/2026) : bandeau de l'accueil et page /generateur. */
+.generateur-annonce {
+  display: block;
+  padding: 11px 18px;
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: #f3e3bd;
+  background: linear-gradient(90deg, rgba(232, 201, 134, .16), rgba(232, 201, 134, .08));
+  border-bottom: 1px solid rgba(232, 201, 134, .35);
+  text-decoration: none;
+}
+.generateur-annonce strong { font-weight: 700; }
+.generateur-annonce span { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.generateur-annonce:hover span, .generateur-annonce:focus-visible span { text-decoration-thickness: 2px; }
+
+.generateur-steps { display: grid; gap: 14px; margin: 18px 0 0; padding-left: 1.4em; line-height: 1.6; }
+.generateur-list { display: grid; gap: 10px; margin: 12px 0 18px; padding-left: 1.2em; line-height: 1.55; }
+.generateur-page .notice-soft { margin-top: 16px; }

@@ -1,0 +1,57 @@
+/* Page « Comment on travaille » : mise en page seulement ; couleurs et cartes héritées du thème du site. */
+.how-commitments { padding-block: 26px; }
+.how-commitments-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; margin: 0 auto; padding: 0; list-style: none; line-height: 1.6; }
+.how-commitments-list li { padding-left: 16px; border-left: 3px solid var(--emet-gold-light, #E8C986); }
+.how-commitments-list strong { display: block; margin-bottom: 4px; }
+
+.how-steps { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.how-step { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 22px; padding: 26px 28px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; background: rgba(255, 255, 255, .03); }
+.how-step-number { margin: 0; color: var(--emet-gold-light, #E8C986); font-family: var(--serif); font-size: clamp(38px, 4.5vw, 52px); line-height: 1; }
+.how-step-body h3 { margin: 0 0 10px; font-size: clamp(22px, 2.4vw, 27px); }
+.how-step-body > p { max-width: 760px; line-height: 1.65; }
+.how-step-receive { margin-top: 16px; }
+.how-step-receive h4 { margin: 0 0 8px; color: var(--emet-gold-light, #E8C986); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.how-step-receive ul { margin: 0; padding-left: 20px; line-height: 1.65; }
+.how-step-receive li + li { margin-top: 6px; }
+.how-step-receive li:has(.handover-formula) { list-style: none; margin-left: -20px; }
+.how-step-receive .handover-formula { margin: 4px 0; }
+.how-step-duration { margin: 16px 0 0; font-size: 15px; line-height: 1.6; }
+.how-step-duration span { margin-right: 8px; padding: 3px 10px; border: 1px solid rgba(232, 201, 134, .5); border-radius: 999px; color: var(--emet-gold-light, #E8C986); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+.how-delays-wrap { overflow-x: auto; }
+.how-delays { width: 100%; border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.how-delays th, .how-delays td { padding: 14px 18px; border-top: 1px solid rgba(255, 255, 255, .12); text-align: left; vertical-align: top; line-height: 1.5; }
+.how-delays thead th { border-top: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--emet-gold-light, #E8C986); }
+.how-delays tbody th { font-weight: 650; }
+.how-delays tbody th small { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; opacity: .8; }
+.how-delays-price { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.how-ai-grid, .how-start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.how-start-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.how-ai-grid ul { margin: 12px 0 0; padding-left: 20px; line-height: 1.65; }
+.how-ai-grid li + li { margin-top: 8px; }
+.how-ai-proof { max-width: 860px; margin-top: 22px; line-height: 1.65; }
+.how-start-grid .content-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.how-start-grid .button { margin-top: auto; }
+
+.how-faq { display: grid; gap: 12px; max-width: 900px; }
+.how-faq-item { padding: 0 22px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; }
+.how-faq-item summary { padding: 18px 0; cursor: pointer; font-weight: 650; font-size: 17px; line-height: 1.45; }
+.how-faq-item[open] summary { color: var(--emet-gold-light, #E8C986); }
+.how-faq-item p { margin: 0 0 16px; line-height: 1.65; }
+
+@media (max-width: 900px) {
+    .how-commitments-list, .how-start-grid { grid-template-columns: 1fr; }
+    .how-ai-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .how-step { grid-template-columns: 1fr; gap: 6px; padding: 22px 20px; }
+    .how-delays thead { display: none; }
+    .how-delays, .how-delays tbody, .how-delays tr, .how-delays th, .how-delays td { display: block; width: 100%; }
+    .how-delays tr { border-top: 1px solid rgba(255, 255, 255, .12); padding: 12px 16px; }
+    .how-delays tbody tr:first-child { border-top: 0; }
+    .how-delays th, .how-delays td { padding: 4px 0; border-top: 0; }
+    .how-delays-price { white-space: normal; }
+}
+/* Dans les cartes, le thème éclaircit les liens : le bouton doré garde son texte foncé, comme dans l’en-tête. */
+.how-we-work-page .how-start-grid .content-card .button-gold { color: #0B1220; }

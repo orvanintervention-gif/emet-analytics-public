@@ -1,0 +1,412 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Les pages « jouables » (plan 146, 10.B ; CODEX, idée 3) : 30 en décembre, en 6 familles de 5.
+ * Chaque page a une règle ou une exception distincte, une mini-démo propre à elle, la solution simple quand elle suffit,
+ * et un lien vers l'appli du sprint qui lui correspond (ou une démo déjà publique si l'appli n'est pas encore sortie).
+ * Règle de Google contre le contenu en série : jamais de texte dupliqué ; une page sans scénario jouable n'est pas publiée.
+ */
+class PlayablePages
+{
+    public const FAMILIES = [
+        'demandes' => 'Demandes',
+        'devis' => 'Devis',
+        'planning' => 'Planning',
+        'interventions' => 'Interventions',
+        'suivi' => 'Suivi des clients',
+        'reprise' => 'Reprise d’application',
+    ];
+
+    /** @return array<string, array<string, mixed>> */
+    public static function all(): array
+    {
+        return [
+            'tarif-par-zone-et-urgence' => [
+                'family' => 'demandes',
+                'title' => 'Un tarif par zone, avec un surcoût d’urgence',
+                'meta_description' => 'Calculer le prix d’une intervention selon la zone et l’urgence, sans tableau à consulter : la règle, un essai jouable, et quand un simple barème suffit.',
+                'answer' => 'Le prix d’un déplacement dépend souvent de la zone et du délai. Écrite une fois, la règle donne le même prix à chaque client, devant lui, sans rappel pour chiffrer.',
+                'rule' => 'Zone 1 : 30 € de déplacement ; zone 2 : 45 € ; zone 3 : 65 €. Une intervention sous 48 h ajoute 25 % au total, avec un minimum de 20 €. Le samedi, la demande passe en « à étudier ».',
+                'enough' => 'Si vous avez deux zones et jamais d’urgence, un barème affiché sur votre site suffit.',
+                'real_world' => 'Dans une vraie application, la zone se déduit de l’adresse, comme le prix d’ORVAN se calcule avec les distances de l’IGN.',
+                'sprint' => 'assistant-demande',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'remise-sans-perdre-sa-marge' => [
+                'family' => 'devis',
+                'title' => 'Une remise qui ne fait pas passer sous la marge',
+                'meta_description' => 'Accorder une remise sans descendre sous la marge que vous visez : la règle qui bloque, un essai jouable, et quand une simple vérification suffit.',
+                'answer' => 'Une remise se décide vite, au téléphone. La règle : l’application accepte la remise tant que la marge reste au-dessus de votre seuil, et dit sinon jusqu’où descendre.',
+                'rule' => 'La marge brute est le prix après remise, moins le coût. Seuil choisi : 25 % du prix. Au-delà, la remise est refusée et la remise maximale est proposée.',
+                'enough' => 'Si vos remises sont rares et toujours les mêmes, une ligne « remise maximale » dans votre grille suffit.',
+                'real_world' => 'Dans une vraie application, vos coûts d’achat et votre taux horaire sont déjà enregistrés : la marge se calcule sans rien retaper.',
+                'sprint' => 'devis-options-marge',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'affecter-selon-les-competences' => [
+                'family' => 'planning',
+                'title' => 'Affecter une mission selon les compétences',
+                'meta_description' => 'Ne confier une intervention qu’à une personne qui a la compétence demandée : la règle, un essai jouable, et quand un tableau des compétences suffit.',
+                'answer' => 'Une mission demande parfois une habilitation ou un savoir-faire précis. La règle : l’application ne propose que les personnes qui l’ont, et dit pourquoi les autres sont écartées.',
+                'rule' => 'Chaque mission indique la compétence requise ; chaque intervenant a sa liste. Une affectation sans la compétence est refusée, avec la raison.',
+                'enough' => 'Si toute votre équipe sait tout faire, un agenda partagé suffit.',
+                'real_world' => 'Dans une vraie application, les compétences et leurs dates de validité sont dans la fiche de chaque intervenant, et le planning les vérifie à chaque affectation.',
+                'sprint' => 'planning-trajets',
+                'fallback' => ['route' => 'projects.show', 'param' => 'orvan-intervention', 'label' => 'Le parcours ORVAN en détail'],
+            ],
+            'cloturer-une-intervention-avec-signature' => [
+                'family' => 'interventions',
+                'title' => 'Ne pas clôturer une intervention sans le nom du client',
+                'meta_description' => 'Une intervention ne se clôt qu’avec les points obligatoires faits et le nom du client qui valide : la règle, un essai jouable, et quand un bon papier suffit.',
+                'answer' => 'Un dossier clos trop tôt crée des litiges. La règle : l’intervention ne se clôt que si les points obligatoires sont faits et si le client a validé.',
+                'rule' => 'Trois points obligatoires et le nom du client qui valide. Tant qu’il en manque un, le bouton « Clôturer » explique ce qui manque.',
+                'enough' => 'Si vous faites deux interventions par semaine, un bon papier signé suffit.',
+                'real_world' => 'Dans une vraie application, la validation se fait sur le téléphone de l’intervenant et le compte rendu part au bureau.',
+                'sprint' => 'fiche-intervention',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'relancer-un-devis-au-bon-moment' => [
+                'family' => 'suivi',
+                'title' => 'Relancer un devis au bon moment',
+                'meta_description' => 'Fixer la date de relance d’un devis sans y penser : 5 jours ouvrés après l’envoi, jamais le week-end. La règle, un essai jouable, et quand un rappel d’agenda suffit.',
+                'answer' => 'Une relance trop tôt agace, trop tard elle arrive après la décision. La règle : la relance tombe 5 jours ouvrés après l’envoi du devis, jamais un samedi ni un dimanche.',
+                'rule' => 'Date de relance = date d’envoi + 5 jours ouvrés (du lundi au vendredi). Une seule relance ; ensuite, le devis passe en « à reprendre plus tard ».',
+                'enough' => 'Si vous envoyez trois devis par mois, un rappel dans votre agenda suffit.',
+                'real_world' => 'Dans une vraie application, la relance remonte toute seule dans la liste du jour, avec le message préparé, et vous validez.',
+                'sprint' => 'fichier-clients-relances',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'reprendre-une-application-faite-avec-une-ia' => [
+                'family' => 'reprise',
+                'title' => 'Reprendre une application faite avec une IA',
+                'meta_description' => 'Votre application faite avec un outil d’IA est bloquée ? Huit points à vérifier avant d’aller plus loin, un essai jouable, et quand un diagnostic suffit.',
+                'answer' => 'Une application faite avec une IA marche souvent jusqu’au jour où il faut la modifier sans rien casser. Avant de la reprendre, huit points se vérifient : les tests, les sauvegardes, les secrets, les accès.',
+                'rule' => 'Huit points de contrôle. Moins de cinq : on commence par un diagnostic. Cinq ou plus : on peut reprendre par petites évolutions, avec retour arrière.',
+                'enough' => 'Si l’application ne sert qu’à vous et ne touche ni paiement ni données de clients, vous pouvez continuer seul, avec une sauvegarde.',
+                'real_world' => 'Le diagnostic coûte 199 € (TVA non applicable) : une note des écarts, les priorités et une estimation, sous 48 h ouvrées après réception des éléments.',
+                'sprint' => null,
+                'fallback' => ['route' => 'pages.pricing', 'param' => null, 'label' => 'Les tarifs, dont le diagnostic'],
+            ],
+            'demande-incomplete-la-bonne-question' => [
+                'family' => 'demandes',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Une demande incomplète qui pose la bonne question',
+                'meta_description' => 'Faire compléter une demande avant de la chiffrer : ce qui manque est demandé tout de suite. La règle, un essai, et quand un formulaire fixe suffit.',
+                'answer' => 'Une demande sans adresse ou sans date oblige à rappeler. La règle : chaque prestation a sa liste d’informations indispensables, et le formulaire demande seulement celles qui manquent.',
+                'rule' => 'Entretien : l’adresse et l’accès. Dépannage : l’adresse, la panne constatée et une photo. Installation : l’adresse, la date souhaitée et les dimensions. Sans elles, la demande reste « à compléter ».',
+                'enough' => 'Si vous ne proposez qu’une seule prestation, un formulaire fixe de quatre champs suffit.',
+                'real_world' => 'Dans une vraie application, la question manquante est posée au client par message, et la demande complétée arrive dans votre liste.',
+                'sprint' => 'assistant-demande',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'acompte-selon-le-montant' => [
+                'family' => 'devis',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Un acompte qui dépend du montant du devis',
+                'meta_description' => 'Fixer l’acompte selon le montant du devis, sans y réfléchir à chaque fois : la règle par paliers, un essai, et quand un acompte unique suffit.',
+                'answer' => 'Demander un acompte sur un petit devis fait fuir ; ne rien demander sur un gros devis fait prendre un risque. La règle : l’échéancier change selon le montant.',
+                'rule' => 'Moins de 500 € : paiement à la fin. De 500 à 2 000 € : 30 % à la commande, le reste à la fin. Plus de 2 000 € : 30 % à la commande, 40 % à mi-parcours, 30 % à la fin.',
+                'enough' => 'Si tous vos devis tournent autour du même montant, un acompte unique écrit dans vos conditions suffit.',
+                'real_world' => 'Dans une vraie application, l’échéancier s’imprime sur le devis et chaque échéance devient une facture le moment venu.',
+                'sprint' => 'devis-options-marge',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'pas-plus-de-sept-heures-par-jour' => [
+                'family' => 'planning',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Pas plus de sept heures de mission par jour',
+                'meta_description' => 'Empêcher qu’une journée d’intervenant dépasse sept heures de mission : la règle qui refuse la mission de trop, un essai, et quand un agenda suffit.',
+                'answer' => 'Une journée surchargée se paie en retards et en erreurs. La règle : le planning additionne les missions de chaque intervenant et refuse celle qui ferait dépasser sept heures.',
+                'rule' => 'Somme des durées des missions de la journée : sept heures au plus. La mission qui dépasse est refusée, avec le temps qu’il reste.',
+                'enough' => 'Si chaque intervenant ne fait qu’une ou deux missions par jour, un agenda partagé suffit.',
+                'real_world' => 'Dans une vraie application, le plafond se règle par intervenant (temps partiel, apprenti) et compte aussi le temps de route.',
+                'sprint' => 'planning-trajets',
+                'fallback' => ['route' => 'projects.show', 'param' => 'orvan-intervention', 'label' => 'Le parcours ORVAN en détail'],
+            ],
+            'achats-terrain-avec-un-plafond' => [
+                'family' => 'interventions',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Des achats sur le terrain, avec un plafond',
+                'meta_description' => 'Rattacher les achats d’un intervenant au bon dossier et repérer ceux qui dépassent le budget prévu : la règle, un essai, et quand une note de frais suffit.',
+                'answer' => 'Un achat imprévu sur un chantier mange la marge sans que personne le voie. La règle : chaque mission a un budget d’achats ; au-delà de 10 %, l’achat doit être justifié.',
+                'rule' => 'Montant payé jusqu’à 110 % du budget prévu : accepté. Au-delà : « à justifier », avec l’écart en euros. Le ticket reste rattaché à la mission.',
+                'enough' => 'Si vos intervenants n’achètent presque jamais sur place, une note de frais mensuelle suffit.',
+                'real_world' => 'Dans une vraie application, le ticket photographié est rattaché à la mission, comme dans ORVAN Tournée.',
+                'sprint' => 'fiche-intervention',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'deux-relances-puis-on-arrete' => [
+                'family' => 'suivi',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Deux relances, puis on arrête',
+                'meta_description' => 'Savoir quand arrêter de relancer un devis : deux relances au plus, puis le dossier passe en « perdu ». La règle, un essai, et quand un rappel d’agenda suffit.',
+                'answer' => 'Relancer sans fin abîme la relation. La règle : deux relances au plus ; dix jours après la seconde sans réponse, le devis passe en « perdu », et personne ne relance plus.',
+                'rule' => 'Relance 1, puis relance 2 ; si aucune réponse dix jours après la relance 2, le statut devient « perdu » et la relance est bloquée.',
+                'enough' => 'Si vous envoyez peu de devis, une note dans votre agenda suffit.',
+                'real_world' => 'Dans une vraie application, le statut « perdu » est daté et sert à mesurer, en fin d’année, les devis qui n’aboutissent pas.',
+                'sprint' => 'fichier-clients-relances',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'l-ordre-avant-de-modifier' => [
+                'family' => 'reprise',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'L’ordre des étapes avant de modifier une application',
+                'meta_description' => 'Modifier une application sans rien casser : sauvegarde, copie, tests, retour arrière, mise en ligne. L’ordre à respecter, un essai, et quand faire plus simple.',
+                'answer' => 'La plupart des pannes viennent d’une modification faite dans le désordre. La règle : on sauvegarde, on travaille sur une copie, on teste, on prépare le retour arrière, puis on met en ligne.',
+                'rule' => 'Ordre : 1. sauvegarder ; 2. travailler sur une copie ; 3. lancer les tests ; 4. préparer le retour arrière ; 5. mettre en ligne.',
+                'enough' => 'Pour corriger une faute de texte sur une page sans données, une sauvegarde suffit.',
+                'real_world' => 'C’est la méthode que nous appliquons à chaque mise en ligne d’ÉMET, et que nous transmettons lors de la passation IA.',
+                'sprint' => null,
+                'fallback' => ['route' => 'pages.pricing', 'param' => null, 'label' => 'Les tarifs, dont le diagnostic'],
+            ],
+            'rappeler-selon-les-horaires' => [
+                'family' => 'demandes',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Rappeler un client selon l’heure de sa demande',
+                'meta_description' => 'Annoncer au client quand il sera rappelé, selon l’heure de sa demande : en journée, le soir ou le week-end. La règle, un essai, et quand un message fixe suffit.',
+                'answer' => 'Un client qui ne sait pas quand il sera rappelé rappelle lui-même, ou va voir ailleurs. La règle : l’heure de rappel s’annonce tout de suite, selon vos horaires.',
+                'rule' => 'Demande reçue un jour ouvré, de 8 h à 16 h (16 h exclu) : rappel dans les deux heures. Tôt le matin, à partir de 16 h ou le week-end : rappel à 10 h, le prochain jour ouvré.',
+                'enough' => 'Si vous répondez toujours dans la journée, la phrase « nous vous rappelons aujourd’hui » suffit.',
+                'real_world' => 'Dans une vraie application, l’heure annoncée tient compte de vos congés et de vos jours de fermeture.',
+                'sprint' => 'assistant-demande',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'un-devis-valable-trente-jours' => [
+                'family' => 'devis',
+                'releases_at' => '2026-12-07 06:00:00',
+                'title' => 'Un devis valable trente jours',
+                'meta_description' => 'Gérer la durée de validité d’un devis : la date de fin, un rappel cinq jours avant, et ce qui se passe après. La règle, un essai, et quand une mention suffit.',
+                'answer' => 'Un devis accepté trois mois plus tard au prix d’avant peut coûter cher. La règle : le devis vaut trente jours ; un rappel part cinq jours avant ; après, il se refait au prix du jour.',
+                'rule' => 'Fin de validité : date d’envoi + 30 jours. Rappel : 5 jours avant la fin. Une acceptation après la fin demande un nouveau devis.',
+                'enough' => 'Si vos prix ne bougent jamais, la mention « valable 30 jours » sur le devis suffit.',
+                'real_world' => 'Dans une vraie application, le devis expiré se duplique en un clic, au prix du jour, pour le renvoyer.',
+                'sprint' => 'devis-options-marge',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'vingt-quatre-heures-avant-une-intervention' => [
+                'family' => 'planning',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Vingt-quatre heures au moins avant une intervention',
+                'meta_description' => 'Refuser une intervention réservée trop tard pour être préparée : un délai minimum de 24 h. La règle, un essai, et quand un délai écrit suffit.',
+                'answer' => 'Une intervention prise pour dans trois heures se prépare mal. La règle : on ne propose que des créneaux qui commencent au moins 24 heures après la demande, sauf urgence acceptée à part.',
+                'rule' => 'Créneau proposé au plus tôt : heure de la demande + 24 heures. Plus tôt, le créneau est refusé et le premier créneau possible est indiqué.',
+                'enough' => 'Si vous ne prenez jamais de rendez-vous pour le lendemain, la phrase « délai de 48 h » sur votre site suffit.',
+                'real_world' => 'Dans une vraie application, le délai minimum se règle par prestation, et une urgence passe par un circuit séparé.',
+                'sprint' => 'planning-trajets',
+                'fallback' => ['route' => 'projects.show', 'param' => 'orvan-intervention', 'label' => 'Le parcours ORVAN en détail'],
+            ],
+            'photos-avant-apres-obligatoires' => [
+                'family' => 'interventions',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Des photos avant et après, obligatoires',
+                'meta_description' => 'Garder la preuve d’une intervention : sans photo avant et photo après, la mission ne se termine pas. La règle, un essai, et quand ce n’est pas utile.',
+                'answer' => 'Une réclamation sans photo se règle à l’amiable, souvent à vos frais. La règle : la mission ne se termine qu’avec au moins une photo avant et une photo après.',
+                'rule' => 'Au moins une photo « avant » et une photo « après ». Sans elles, la mission reste « en cours ».',
+                'enough' => 'Si vos interventions ne laissent rien de visible (conseil, formation), ce n’est pas utile.',
+                'real_world' => 'Dans une vraie application, les photos sont jointes au compte rendu envoyé au client.',
+                'sprint' => 'fiche-intervention',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'client-actif-a-recontacter-ou-inactif' => [
+                'family' => 'suivi',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Client actif, à recontacter ou inactif',
+                'meta_description' => 'Classer ses clients selon leur dernière commande pour savoir qui recontacter : la règle en trois statuts, un essai, et quand une liste suffit.',
+                'answer' => 'Les clients qu’on oublie sont ceux qu’on perd. La règle : le statut se calcule seul à partir de la dernière commande.',
+                'rule' => 'Dernière commande il y a moins de 6 mois : actif. De 6 à 12 mois : à recontacter. Plus de 12 mois : inactif.',
+                'enough' => 'Si vous avez une vingtaine de clients, une liste triée par date suffit.',
+                'real_world' => 'Dans une vraie application, les clients « à recontacter » remontent chaque lundi dans votre liste de la semaine.',
+                'sprint' => 'fichier-clients-relances',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'les-secrets-hors-du-code' => [
+                'family' => 'reprise',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Les mots de passe et les clés, hors du code',
+                'meta_description' => 'Vérifier où sont rangés les mots de passe et les clés d’une application faite avec une IA : la règle, un essai, et ce qu’il faut faire d’abord.',
+                'answer' => 'Un mot de passe écrit dans le code finit un jour dans une copie partagée. La règle : aucun secret dans le code ; ils vivent dans un fichier ou un coffre réservé, propre à chaque version.',
+                'rule' => 'Secret dans le code : à changer tout de suite. Dans un fichier réservé ou un coffre, hors du dépôt : bien. Partagé par message : à changer.',
+                'enough' => 'Si l’application n’utilise aucun service payant ni aucune donnée de client, le risque est faible, mais la règle reste bonne.',
+                'real_world' => 'Lors d’une reprise, nous changeons les secrets exposés avant toute autre modification.',
+                'sprint' => null,
+                'fallback' => ['route' => 'pages.pricing', 'param' => null, 'label' => 'Les tarifs, dont le diagnostic'],
+            ],
+            'une-demande-en-double' => [
+                'family' => 'demandes',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Une demande arrivée deux fois',
+                'meta_description' => 'Repérer une demande envoyée deux fois par le même client : fusion au lieu de doublon. La règle, un essai, et quand un œil attentif suffit.',
+                'answer' => 'Un client qui renvoie sa demande crée deux dossiers et parfois deux devis. La règle : même client, même prestation, moins de sept jours d’écart : les deux demandes n’en font qu’une.',
+                'rule' => 'Même client et même prestation à moins de 7 jours : la seconde demande est fusionnée dans la première. Sinon, c’est une nouvelle demande.',
+                'enough' => 'Si vous recevez quelques demandes par semaine, un œil attentif suffit.',
+                'real_world' => 'Dans une vraie application, la fusion garde les deux messages du client dans l’historique.',
+                'sprint' => 'assistant-demande',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'options-qui-s-excluent' => [
+                'family' => 'devis',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Des options qui s’excluent ou qui en demandent une autre',
+                'meta_description' => 'Éviter les devis impossibles : deux options incompatibles, ou une option qui en exige une autre. La règle, un essai, et quand une liste simple suffit.',
+                'answer' => 'Un devis avec deux options incompatibles se corrige devant le client, ou trop tard. La règle : les options savent ce qui va ensemble.',
+                'rule' => 'Finition A et finition B s’excluent. L’option « entretien annuel » demande la finition A ou B. Le devis refuse une combinaison impossible et dit pourquoi.',
+                'enough' => 'Si vos options se cumulent toutes librement, une simple liste à cocher suffit.',
+                'real_world' => 'Dans une vraie application, ces règles s’écrivent une fois dans votre catalogue et valent pour tous les devis.',
+                'sprint' => 'devis-options-marge',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'remplacer-un-intervenant-absent' => [
+                'family' => 'planning',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Remplacer un intervenant absent',
+                'meta_description' => 'Réaffecter les missions d’un intervenant absent à quelqu’un qui a la compétence et le temps : la règle, un essai, et quand un coup de téléphone suffit.',
+                'answer' => 'Une absence le matin désorganise toute la journée. La règle : chaque mission de l’absent va à un collègue qui a la compétence et qui est libre ; sinon, elle est signalée.',
+                'rule' => 'Pour chaque mission de l’absent : un collègue avec la compétence et libre à l’heure de la mission. Sans candidat, la mission passe en « à replanifier ».',
+                'enough' => 'Si vous êtes deux et polyvalents, un coup de téléphone suffit.',
+                'real_world' => 'Dans une vraie application, les clients concernés sont prévenus du changement d’intervenant, après votre validation.',
+                'sprint' => 'planning-trajets',
+                'fallback' => ['route' => 'projects.show', 'param' => 'orvan-intervention', 'label' => 'Le parcours ORVAN en détail'],
+            ],
+            'un-incident-sur-place' => [
+                'family' => 'interventions',
+                'releases_at' => '2026-12-14 06:00:00',
+                'title' => 'Un incident sur place : que faire de la mission ?',
+                'meta_description' => 'Client absent, accès impossible, pièce manquante : la suite de la mission selon l’imprévu. La règle, un essai, et quand un appel au bureau suffit.',
+                'answer' => 'Chaque imprévu sur place finit en appel au bureau. La règle : le type d’incident décide de la suite, et l’intervenant le voit tout de suite.',
+                'rule' => 'Client absent : déplacement facturé, mission à replanifier. Accès impossible : rien n’est facturé, mission à replanifier. Pièce manquante : commande de la pièce, mission suspendue.',
+                'enough' => 'Si les imprévus sont rares, un appel au bureau suffit.',
+                'real_world' => 'Dans une vraie application, l’incident est daté et photographié, et le client reçoit le message correspondant après validation.',
+                'sprint' => 'fiche-intervention',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'demander-un-avis-au-bon-moment' => [
+                'family' => 'suivi',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Demander l’avis du client au bon moment',
+                'meta_description' => 'La question de satisfaction part deux jours ouvrés après l’intervention, jamais pendant une réclamation : la règle, un essai, et quand le dire en face suffit.',
+                'answer' => 'Une question de satisfaction envoyée pendant une réclamation agace. La règle : deux jours ouvrés après l’intervention, et seulement si aucune réclamation n’est ouverte.',
+                'rule' => 'Intervention terminée + 2 jours ouvrés, sans réclamation ouverte : la question part. Avec une réclamation : elle attend sa clôture.',
+                'enough' => 'Si vous voyez tous vos clients en personne, demander de vive voix suffit.',
+                'real_world' => 'Dans une vraie application, la réponse du client s’ajoute à sa fiche, et aucune question ne part sans votre accord.',
+                'sprint' => 'fichier-clients-relances',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'une-version-d-essai-separee' => [
+                'family' => 'reprise',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Une version d’essai séparée de celle des clients',
+                'meta_description' => 'Faut-il une version d’essai avant de modifier une application faite avec une IA ? La règle selon ce qu’elle touche, un essai, et quand s’en passer.',
+                'answer' => 'Tester une modification directement chez les clients, c’est leur faire essuyer les plâtres. La règle : dès que l’application touche des paiements ou des données de clients, il faut une version d’essai.',
+                'rule' => 'Paiements ou données de clients : version d’essai obligatoire. Comptes d’utilisateurs : fortement conseillée. Page d’information seule : facultative.',
+                'enough' => 'Pour une page d’information sans formulaire, une sauvegarde suffit.',
+                'real_world' => 'Lors d’une reprise, nous créons cette version d’essai avant la première modification.',
+                'sprint' => null,
+                'fallback' => ['route' => 'pages.pricing', 'param' => null, 'label' => 'Les tarifs, dont le diagnostic'],
+            ],
+            'un-prix-selon-la-quantite' => [
+                'family' => 'demandes',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Un prix qui baisse avec la quantité',
+                'meta_description' => 'Calculer un prix par paliers de quantité sans tableur : la règle, un essai, et quand un prix unique suffit.',
+                'answer' => 'Un client qui commande beaucoup attend un meilleur prix. La règle : le prix unitaire dépend de la quantité commandée, par paliers écrits d’avance.',
+                'rule' => 'De 1 à 10 : 12 € l’unité. De 11 à 50 : 10 €. Au-delà de 50 : 8 €. Le palier s’applique à toute la commande.',
+                'enough' => 'Si vos clients commandent toujours à peu près la même quantité, un prix unique suffit.',
+                'real_world' => 'Dans une vraie application, les paliers sont dans votre catalogue et s’appliquent aux demandes comme aux devis.',
+                'sprint' => 'assistant-demande',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'tva-ou-franchise-sur-le-devis' => [
+                'family' => 'devis',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'TVA ou franchise en base sur le devis',
+                'meta_description' => 'Le bon total et la bonne mention selon votre régime de TVA : franchise en base, 20 % ou 10 %. La règle, un essai, et quand votre logiciel suffit.',
+                'answer' => 'Une mention de TVA fausse sur un devis se corrige en refaisant le devis. La règle : le régime choisi fixe le calcul et la mention imprimée.',
+                'rule' => 'Franchise en base : pas de TVA, mention « TVA non applicable, art. 293 B du CGI ». Taux normal : 20 %. Taux réduit de 10 % : seulement pour les travaux qui y ont droit, à vérifier avec votre comptable.',
+                'enough' => 'Si votre logiciel de facturation gère déjà votre régime, il suffit.',
+                'real_world' => 'Dans une vraie application, le régime se règle une fois, et chaque devis porte la bonne mention. Votre comptable reste la référence.',
+                'sprint' => 'devis-options-marge',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'une-pause-apres-six-heures' => [
+                'family' => 'planning',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Une pause après six heures de travail',
+                'meta_description' => 'Une pause de vingt minutes au moins après six heures de travail, placée dans le planning. La règle, un essai, et quand l’intervenant s’organise seul.',
+                'answer' => 'Une journée sans pause se termine mal, et la règle du travail l’impose. La règle : dès six heures de travail, une pause de vingt minutes au moins est prévue dans le planning.',
+                'rule' => '6 heures de travail ou plus dans la journée : une pause de 20 minutes au moins, placée avant la fin de la sixième heure.',
+                'enough' => 'Si vos journées font moins de six heures, il n’y a rien à prévoir.',
+                'real_world' => 'Dans une vraie application, la pause apparaît dans le planning de l’intervenant, entre deux missions.',
+                'sprint' => 'planning-trajets',
+                'fallback' => ['route' => 'projects.show', 'param' => 'orvan-intervention', 'label' => 'Le parcours ORVAN en détail'],
+            ],
+            'temps-passe-au-quart-d-heure' => [
+                'family' => 'interventions',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Le temps passé, arrondi au quart d’heure',
+                'meta_description' => 'Facturer le temps passé sur place sans discussion : un minimum de trente minutes, puis par quart d’heure entamé. La règle, un essai, et quand un forfait suffit.',
+                'answer' => 'Le temps passé se discute quand la règle n’est pas écrite. La règle : trente minutes au minimum, puis chaque quart d’heure entamé est compté.',
+                'rule' => 'Durée facturée : 30 minutes au minimum ; au-delà, arrondie au quart d’heure supérieur.',
+                'enough' => 'Si vos interventions durent toujours à peu près pareil, un forfait suffit.',
+                'real_world' => 'Dans une vraie application, l’heure de début et l’heure de fin viennent du téléphone de l’intervenant.',
+                'sprint' => 'fiche-intervention',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'contrat-d-entretien-a-renouveler' => [
+                'family' => 'suivi',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Un contrat d’entretien à renouveler',
+                'meta_description' => 'Ne plus laisser un contrat d’entretien arriver à échéance sans rien dire : un rappel trente jours avant. La règle, un essai, et quand un agenda suffit.',
+                'answer' => 'Un contrat qui expire sans prévenir, c’est un client qui part sans bruit. La règle : un rappel trente jours avant la fin, puis une proposition de renouvellement.',
+                'rule' => 'Rappel : date de fin − 30 jours. Après la fin sans renouvellement, le client passe en « à recontacter ».',
+                'enough' => 'Si vous avez trois contrats, une alarme dans votre agenda suffit.',
+                'real_world' => 'Dans une vraie application, la proposition de renouvellement est préparée avec le tarif en vigueur, et vous validez.',
+                'sprint' => 'fichier-clients-relances',
+                'fallback' => ['route' => 'projects.orvan.figures', 'param' => null, 'label' => 'ORVAN en chiffres'],
+            ],
+            'les-tests-avant-chaque-modification' => [
+                'family' => 'reprise',
+                'releases_at' => '2026-12-21 06:00:00',
+                'title' => 'Tous les tests au vert avant chaque modification',
+                'meta_description' => 'Ne jamais mettre en ligne une modification si un test échoue : la règle, un essai, et pourquoi une application sans tests commence par un diagnostic.',
+                'answer' => 'Un test qui échoue, c’est une panne annoncée. La règle : on ne met rien en ligne tant qu’un seul test échoue ; on corrige d’abord, ou on revient en arrière.',
+                'rule' => 'Tous les tests réussis : la mise en ligne est possible. Un seul échec : la mise en ligne est bloquée. Aucun test : on commence par en écrire.',
+                'enough' => 'Pour un site de quelques pages sans formulaire, une relecture attentive peut suffire.',
+                'real_world' => 'Nos applications Martha et ORVAN ont chacune leurs tests automatiques : c’est ce qui permet de les faire évoluer sans casser ce qui marche.',
+                'sprint' => null,
+                'fallback' => ['route' => 'pages.pricing', 'param' => null, 'label' => 'Les tarifs, dont le diagnostic'],
+            ],
+        ];
+    }
+
+    /** Une page est publiée à sa date (le lundi, par vagues de 8) ; avant, elle répond mais n'est ni listée ni indexée. */
+    public static function isPublished(array $page, ?\Carbon\CarbonImmutable $now = null): bool
+    {
+        if (! isset($page['releases_at'])) {
+            return true;
+        }
+        $now ??= \Carbon\CarbonImmutable::now('Europe/Paris');
+
+        return $now->greaterThanOrEqualTo(\Carbon\CarbonImmutable::parse($page['releases_at'], 'Europe/Paris'));
+    }
+
+    /** @return array<string, array<string, mixed>> */
+    public static function published(?\Carbon\CarbonImmutable $now = null): array
+    {
+        return array_filter(self::all(), fn (array $page): bool => self::isPublished($page, $now));
+    }
+
+    public static function find(string $slug): ?array
+    {
+        return self::all()[$slug] ?? null;
+    }
+
+    /** Le lien « voir aussi » : pointe vers nos réalisations et preuves publiques (aucun lien vers /lab). @return array{url: string, label: string} */
+    public static function relatedLink(array $page): array
+    {
+        $fallback = $page['fallback'];
+
+        return ['url' => $fallback['param'] !== null ? route($fallback['route'], $fallback['param']) : route($fallback['route']), 'label' => $fallback['label']];
+    }
+}

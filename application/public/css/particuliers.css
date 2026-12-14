@@ -1,0 +1,97 @@
+/* ÉMET Particuliers, /cgv-particuliers, /la-machine et l'encart vidéo de l'accueil (01/12/2026).
+   Couleurs et cartes du thème actuel (nuit #0B1220, texte #F4F7FB, accent or #d4a853 du film ÉMET). */
+
+/* La vidéo */
+.machine-video { margin: 0; display: grid; gap: 18px; }
+.machine-video-title { margin: 0; color: #F4F7FB; font-size: clamp(1.25rem, 2.6vw, 1.85rem); line-height: 1.25; font-weight: 500; }
+.machine-video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid rgba(212, 168, 83, .45); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); background: #000; }
+.machine-video-caption p { margin: 0; color: #DCE3EE; line-height: 1.6; }
+.machine-video-caption .machine-video-meta { margin-top: 8px; color: #AAB5C5; font-size: .9rem; }
+.machine-video-recap { border: 1px solid rgba(220, 231, 250, .13); border-radius: 14px; background: #10192A; padding: 16px 20px; }
+.machine-video-recap summary { cursor: pointer; color: #F4F7FB; font-weight: 650; font-size: 1rem; }
+.machine-video-recap[open] summary { margin-bottom: 12px; }
+.machine-video-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.machine-video-scenes li { padding-top: 12px; border-top: 1px solid rgba(220, 231, 250, .1); }
+.machine-video-scenes li:first-child { border-top: 0; padding-top: 0; }
+.machine-video-scenes h3 { margin: 0 0 6px; color: #F4F7FB; font-size: 1rem; line-height: 1.35; }
+.machine-video-scenes p { margin: 0; color: #C1CAD8; line-height: 1.6; font-size: .95rem; }
+.machine-video-time { display: inline-block; min-width: 3.2em; margin-right: 6px; color: #d4a853; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Encart de l'accueil */
+.machine-teaser { background: #0b1220; padding: 8px 0 64px; }
+.machine-teaser-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.machine-teaser-poster { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgba(212, 168, 83, .45); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+.machine-teaser-poster img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.machine-teaser-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: rgba(11, 18, 32, .78); border: 1px solid rgba(212, 168, 83, .7); color: #F4F7FB; font-size: 22px; padding-left: 4px; }
+.machine-teaser-poster:hover .machine-teaser-play, .machine-teaser-poster:focus-visible .machine-teaser-play { background: rgba(212, 168, 83, .9); color: #0B1220; }
+.machine-teaser-copy h2 { color: #f4ede2; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.3; margin: 0 0 12px; font-weight: 400; }
+.machine-teaser-copy p { color: #C1CAD8; line-height: 1.6; margin: 0 0 12px; }
+.machine-teaser-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+/* Page Particuliers */
+.part-subtitle { color: #DCE3EE; margin: 10px 0 22px; }
+.part-video { display: grid; gap: 20px; max-width: 1000px; }
+.part-video-intro { margin: 0; color: #DCE3EE; font-size: 1.05rem; }
+.part-about { margin: 6px 0 0; color: #C1CAD8; line-height: 1.6; }
+.part-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.part-example-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.05rem; }
+.part-example-group ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.part-example-group li { line-height: 1.5; }
+.part-icon { flex: 0 0 auto; width: 26px; height: 26px; padding: 6px; box-sizing: content-box; border-radius: 12px; color: #D5E3FB; background: rgba(158, 190, 245, .075); border: 1px solid rgba(183, 206, 246, .22); }
+.part-steps { margin: 0; padding-left: 22px; display: grid; gap: 14px; max-width: 860px; color: #DCE3EE; line-height: 1.6; }
+.part-steps strong { color: #F4F7FB; }
+.part-name-note { margin: 10px 0 0; color: #e9cf96; font-weight: 600; }
+.part-offer { max-width: 860px; gap: 4px; }
+.part-offer > p { min-height: 0; margin: 0 0 12px; }
+.part-offer .part-offer-price { margin: 6px 0 2px; font-family: var(--serif); font-size: clamp(30px, 6vw, 42px); line-height: 1.15; color: inherit; }
+.part-offer .part-offer-vat { font-size: 14px; }
+.part-offer .part-offer-cap { padding: 12px 14px; border-left: 3px solid #d4a853; border-radius: 8px; background: rgba(212, 168, 83, .08); }
+.part-offer .part-offer-range { margin: 4px 0 16px; font-size: 15px; }
+.part-pioneers { margin-top: 28px; padding: 24px 26px; border: 1px solid rgba(220, 231, 250, .24); border-radius: 16px; background: #142039; max-width: 860px; }
+.part-pioneers h3 { margin: 0 0 12px; color: #F4F7FB; font-size: 1.2rem; }
+.part-pioneers p { color: #DCE3EE; line-height: 1.6; margin: 0 0 10px; }
+.part-guards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.part-guards li { display: flex; gap: 12px; align-items: flex-start; color: #DCE3EE; line-height: 1.55; }
+.part-guards .part-icon { width: 18px; height: 18px; padding: 5px; border-radius: 9px; }
+.part-guards strong { color: #F4F7FB; }
+.part-faq { display: grid; gap: 10px; max-width: 900px; }
+.part-faq-item { border: 1px solid rgba(220, 231, 250, .13); border-radius: 12px; background: #10192A; padding: 14px 18px; }
+.part-faq-item summary { cursor: pointer; color: #F4F7FB; font-weight: 600; line-height: 1.4; }
+.part-faq-item p { margin: 10px 0 0; color: #C1CAD8; line-height: 1.6; }
+.part-callback .form-card { max-width: 720px; }
+.part-form-tag { margin: 0 0 14px; }
+.part-form-tag span { display: inline-block; padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(212, 168, 83, .55); color: #e9cf96; font-size: 13px; font-weight: 600; }
+.part-consent { display: flex !important; flex-direction: row !important; gap: 10px; align-items: flex-start; font-weight: 400; line-height: 1.5; }
+.part-consent input { width: 20px; height: 20px; min-height: 0; margin-top: 2px; flex: 0 0 auto; }
+.part-footer-note { padding: 8px 0 48px; }
+.part-footer-note p { color: #AAB5C5; font-size: .9rem; line-height: 1.6; }
+
+/* CGV Particuliers */
+.part-terms-body { max-width: 900px; color: #DCE3EE; line-height: 1.65; }
+.part-terms-body h2 { margin: 34px 0 10px; color: #F4F7FB; font-size: 1.25rem; }
+.part-terms-body h3 { margin: 22px 0 8px; color: #F4F7FB; font-size: 1.05rem; }
+.part-terms-body p, .part-terms-body li { color: #DCE3EE; }
+.part-table-wrap { overflow-x: auto; }
+.part-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+.part-table th, .part-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(220, 231, 250, .13); }
+.part-table thead th { color: #AAB5C5; font-size: .85rem; font-weight: 600; }
+.part-table tbody th { color: #F4F7FB; white-space: nowrap; }
+.part-mediator { padding: 14px 18px; border-left: 3px solid #d4a853; background: #142039; border-radius: 8px; }
+.part-withdrawal { margin-top: 36px; padding: 22px 24px; border: 1px dashed rgba(220, 231, 250, .3); border-radius: 14px; background: #10192A; }
+.part-withdrawal h2 { margin-top: 0; }
+.part-withdrawal-fields { list-style: none; padding: 0; display: grid; gap: 8px; }
+
+/* Page /la-machine */
+.machine-section { max-width: 1000px; }
+.machine-next h2 { color: #F4F7FB; }
+
+@media (max-width: 900px) {
+    .machine-teaser-inner { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 600px) {
+    .machine-video-recap { padding: 14px 14px; }
+    .part-pioneers, .part-withdrawal { padding: 18px 16px; }
+    .part-guards, .part-examples { grid-template-columns: 1fr; }
+    .machine-teaser-actions .button, .part-hero .project-actions .button { width: 100%; justify-content: center; text-align: center; }
+    .part-terms-body h2 { font-size: 1.12rem; }
+}

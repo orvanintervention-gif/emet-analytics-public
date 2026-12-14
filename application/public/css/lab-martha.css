@@ -1,0 +1,2627 @@
+/*
+ * ÉMET Lab v2 — Design System Martha (Générateur élite et écrans d'application)
+ * Reprise fidèle du langage visuel de Martha (martha-reference.css & martha-refonte-client.css) :
+ * - Palette ivoire/crème (#FBFAF7 / #FFFDF9 / #E8DFCC) ou mode sombre studio (#0B0C0E / #141618)
+ * - Typographie Geist + Instrument Serif auto-hébergée (OFL, compatible CSP 'self')
+ * - Couleurs de marque injectées en temps réel par variables CSS (--mlab-brand, --mlab-accent)
+ * - Aucune donnée personnelle ni appel serveur : 100 % navigateur.
+ */
+
+@font-face {
+  font-family: 'MarthaGeist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'MarthaSerif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+/* ==========================================================================
+   1. STUDIO DE PERSONNALISATION (Panneau de contrôle du générateur élite)
+   ========================================================================== */
+
+.lab-generator-page .lab-hero {
+  padding-bottom: 24px;
+}
+
+.lab-generator-page .lab-hero .lab-hero-note {
+  margin-top: 10px;
+  color: var(--emet-ink-soft);
+  font-size: 14px;
+}
+
+.lab-generator-elite {
+  margin-bottom: 28px;
+}
+
+.lab-generator-elite .lab-generator-form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 20px 52px rgba(24, 20, 15, .07);
+}
+
+.lab-gen-block {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lab-gen-block--identity { grid-column: span 4; }
+.lab-gen-block--colors { grid-column: span 4; }
+.lab-gen-block--logo { grid-column: span 4; }
+.lab-gen-block--share {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.lab-gen-block legend,
+.lab-gen-block-title {
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lab-gen-field {
+  display: grid;
+  gap: 5px;
+  color: var(--emet-ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.lab-gen-field input[type="text"],
+.lab-gen-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.lab-gen-field small,
+.lab-gen-help {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.lab-gen-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.lab-gen-color-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--emet-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lab-gen-color-row input[type="color"] {
+  width: 40px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.lab-generator-elite .lab-generator-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lab-generator-elite .lab-generator-swatch {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch, #a86d1d);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.lab-generator-elite .lab-generator-swatch:hover {
+  transform: scale(1.1);
+}
+
+.lab-generator-elite .lab-generator-swatch[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink);
+}
+
+.lab-gen-segmented {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  justify-self: start;
+}
+
+.lab-gen-segmented button {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--emet-ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.lab-gen-segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Upload de logo local */
+.lab-gen-logo-drop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.lab-gen-logo-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.lab-gen-logo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.lab-gen-logo-controls {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lab-gen-logo-controls input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  font-size: 12.5px;
+  color: var(--emet-ink-soft);
+}
+
+.lab-gen-logo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.lab-gen-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lab-gen-link-btn:hover {
+  color: var(--ink);
+}
+
+.lab-gen-share-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.lab-gen-share-input-wrap {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lab-gen-share-input-wrap input[readonly] {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--emet-ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.lab-generator-elite .lab-generator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.lab-generator-elite .lab-generator-hint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(197, 109, 80, .12);
+  color: #8a3e30;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lab-generator-elite .lab-generator-status {
+  margin: 0;
+  min-height: 1.3em;
+  color: var(--emet-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 1020px) {
+  .lab-gen-block--identity,
+  .lab-gen-block--colors,
+  .lab-gen-block--logo {
+    grid-column: 1 / -1;
+  }
+  .lab-gen-share-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   2. SCÈNE LIVE DE L'APPLICATION MARTHA (Desktop + Téléphone)
+   ========================================================================== */
+
+.mlab-stage {
+  margin-bottom: 52px;
+}
+
+.mlab-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.mlab-stage-meta {
+  display: grid;
+  gap: 4px;
+}
+
+.mlab-stage-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mlab-stage-ribbon::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--generator-main, #a86d1d);
+}
+
+.mlab-stage-example-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mlab-stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mlab-viewport-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.mlab-viewport-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--emet-ink-soft);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+
+.mlab-viewport-switch button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mlab-viewport-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mlab-reset-demo {
+  min-height: 38px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--emet-ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mlab-reset-demo:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Châssis applicatif Martha (thème Ivoire Martha par défaut) */
+.mlab-viewport-wrap {
+  display: flex;
+  justify-content: center;
+  transition: padding .2s ease;
+}
+
+.mlab-app {
+  --mlab-brand: var(--generator-main, #a86d1d);
+  --mlab-accent: var(--generator-accent, #e8b84f);
+  --mlab-on-brand: var(--generator-on-main, #ffffff);
+  --mlab-on-accent: var(--generator-on-accent, #171717);
+  --mlab-bg: #FBFAF7;
+  --mlab-card: #FFFDF9;
+  --mlab-elevated: #F5EEE0;
+  --mlab-accent-soft: #F8F0E2;
+  --mlab-sidebar: #FFFDF9;
+  --mlab-ink: #2A2420;
+  --mlab-ink-strong: #171717;
+  --mlab-muted: #756B5D;
+  --mlab-border: #E8DFCC;
+  --mlab-border-strong: #D9CCA9;
+  --mlab-shadow: 0 22px 60px rgba(42, 36, 32, .11);
+  --mlab-success-bg: #E4EFE2;
+  --mlab-success-fg: #2B5934;
+  --mlab-warn-bg: #FCEFD7;
+  --mlab-warn-fg: #7D5211;
+  --mlab-danger-bg: #FBE4DF;
+  --mlab-danger-fg: #993D2F;
+  --mlab-font-sans: 'MarthaGeist', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mlab-font-serif: 'MarthaSerif', Georgia, 'Times New Roman', serif;
+
+  color-scheme: light;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mlab-border-strong);
+  border-radius: 22px;
+  background: var(--mlab-bg);
+  color: var(--mlab-ink);
+  font-family: var(--mlab-font-sans);
+  font-size: 14px;
+  line-height: 1.48;
+  box-shadow: var(--mlab-shadow);
+  transition: max-width .28s cubic-bezier(.2, .8, .2, 1), border-radius .28s ease;
+}
+
+/* Mode sombre studio optionnel */
+.mlab-app[data-mlab-theme="sombre"] {
+  color-scheme: dark;
+  --mlab-bg: #0E1013;
+  --mlab-card: #15181C;
+  --mlab-elevated: #1D2127;
+  --mlab-accent-soft: #22262E;
+  --mlab-sidebar: #111317;
+  --mlab-ink: #E6E9EE;
+  --mlab-ink-strong: #FFFFFF;
+  --mlab-muted: #98A0AB;
+  --mlab-border: rgba(157, 164, 173, .18);
+  --mlab-border-strong: rgba(157, 164, 173, .34);
+  --mlab-shadow: 0 28px 72px rgba(0, 0, 0, .48);
+  --mlab-success-bg: rgba(74, 180, 120, .16);
+  --mlab-success-fg: #8EE2B2;
+  --mlab-warn-bg: rgba(232, 184, 79, .16);
+  --mlab-warn-fg: #F5CE7E;
+  --mlab-danger-bg: rgba(235, 115, 100, .16);
+  --mlab-danger-fg: #F6A49A;
+}
+
+/* Reset des styles globaux du site à l'intérieur de l'app Martha */
+body:not(.admin-body) .mlab-app :is(h1, h2, h3, h4) {
+  color: var(--mlab-ink-strong);
+  font-family: var(--mlab-font-sans);
+  letter-spacing: -.02em;
+}
+
+.mlab-app :is(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.mlab-app :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--mlab-brand);
+  outline-offset: 2px;
+}
+
+.mlab-app [hidden] {
+  display: none !important;
+}
+
+/* Barre fenêtre desktop */
+.mlab-window-chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--mlab-border);
+  background: var(--mlab-card);
+}
+
+.mlab-window-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mlab-window-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mlab-border-strong);
+}
+
+.mlab-window-url {
+  flex: 1;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 4px 12px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 999px;
+  background: var(--mlab-bg);
+  color: var(--mlab-muted);
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlab-window-badge {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--mlab-brand) 38%, var(--mlab-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mlab-brand) 10%, var(--mlab-card));
+  color: var(--mlab-ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Barre de statut téléphone (visible uniquement en mode mobile) */
+.mlab-phone-statusbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 6px;
+  background: var(--mlab-card);
+  color: var(--mlab-ink-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mlab-phone-notch {
+  width: 84px;
+  height: 20px;
+  border-radius: 999px;
+  background: #141416;
+}
+
+/* Shell applicatif Martha (Sidebar + Main) */
+.mlab-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 640px;
+  position: relative;
+}
+
+/* Barre latérale Martha */
+.mlab-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 12px 14px;
+  border-right: 1px solid var(--mlab-border);
+  background: var(--mlab-sidebar);
+}
+
+.mlab-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 10px;
+  min-width: 0;
+}
+
+.mlab-brand-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+  font-family: var(--mlab-font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--mlab-brand) 28%, transparent);
+}
+
+.mlab-brand-logo.has-image {
+  background: #ffffff;
+  border: 1px solid var(--mlab-border);
+  box-shadow: none;
+}
+
+.mlab-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.mlab-brand-name {
+  min-width: 0;
+  color: var(--mlab-ink-strong);
+  font-family: var(--mlab-font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.mlab-app.is-long-brand .mlab-brand-name {
+  font-size: 17px;
+}
+
+.mlab-new-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .15s ease, transform .1s ease;
+}
+
+.mlab-new-cta:hover {
+  filter: brightness(1.06);
+}
+
+.mlab-new-cta:active {
+  transform: translateY(1px);
+}
+
+.mlab-nav-group-label {
+  margin: 8px 8px 2px;
+  color: var(--mlab-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.mlab-nav-list {
+  display: grid;
+  gap: 3px;
+}
+
+.mlab-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mlab-muted);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.mlab-nav-btn svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.mlab-nav-btn:hover {
+  background: var(--mlab-accent-soft);
+  color: var(--mlab-ink-strong);
+}
+
+.mlab-nav-btn.is-active {
+  background: color-mix(in srgb, var(--mlab-brand) 14%, var(--mlab-card));
+  border-color: color-mix(in srgb, var(--mlab-brand) 32%, var(--mlab-border));
+  color: var(--mlab-ink-strong);
+  font-weight: 650;
+}
+
+.mlab-nav-btn.is-active svg {
+  color: var(--mlab-brand);
+}
+
+.mlab-nav-count {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--mlab-elevated);
+  color: var(--mlab-muted);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.mlab-nav-btn.is-active .mlab-nav-count {
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+}
+
+.mlab-sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--mlab-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mlab-user-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mlab-brand) 18%, var(--mlab-elevated));
+  color: var(--mlab-ink-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mlab-user-meta {
+  min-width: 0;
+  display: grid;
+}
+
+.mlab-user-meta strong {
+  font-size: 12.5px;
+  color: var(--mlab-ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlab-user-meta small {
+  font-size: 11px;
+  color: var(--mlab-muted);
+}
+
+/* Zone principale Martha */
+.mlab-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--mlab-bg);
+}
+
+.mlab-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--mlab-border);
+  background: var(--mlab-card);
+}
+
+.mlab-topbar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--mlab-ink-strong);
+  white-space: nowrap;
+}
+
+.mlab-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 380px;
+  margin-left: auto;
+}
+
+.mlab-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 6px 52px 6px 34px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 10px;
+  background: var(--mlab-bg);
+  color: var(--mlab-ink);
+}
+
+.mlab-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--mlab-muted);
+  pointer-events: none;
+}
+
+.mlab-search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 6px;
+  background: var(--mlab-card);
+  color: var(--mlab-muted);
+  font-size: 11px;
+  font-family: inherit;
+  pointer-events: none;
+}
+
+.mlab-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--mlab-border-strong);
+  border-radius: 12px;
+  background: var(--mlab-card);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .16);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.mlab-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mlab-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mlab-search-item:hover {
+  background: var(--mlab-accent-soft);
+}
+
+.mlab-search-item small {
+  color: var(--mlab-muted);
+  font-size: 11.5px;
+}
+
+.mlab-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 999px;
+  background: var(--mlab-bg);
+  color: var(--mlab-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mlab-status-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48a173;
+}
+
+/* Zone de contenu des 4 écrans Martha */
+.mlab-view {
+  flex: 1;
+  padding: 22px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Toast discret dans l'app */
+.mlab-toast {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--mlab-brand) 48%, var(--mlab-border));
+  border-radius: 12px;
+  background: var(--mlab-ink-strong);
+  color: var(--mlab-bg);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.mlab-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Composants communs Martha (Hero, KPI, Panels, Pills, Boutons) */
+.mlab-hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--mlab-card) 0%, color-mix(in srgb, var(--mlab-brand) 9%, var(--mlab-card)) 100%);
+}
+
+.mlab-eyebrow {
+  margin: 0 0 4px;
+  color: var(--mlab-brand);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body:not(.admin-body) .mlab-hero-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--mlab-font-serif);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.mlab-hero-card p:not(.mlab-eyebrow) {
+  margin: 0;
+  color: var(--mlab-muted);
+  font-size: 13.5px;
+  max-width: 540px;
+}
+
+.mlab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mlab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--mlab-border-strong);
+  border-radius: 10px;
+  background: var(--mlab-card);
+  color: var(--mlab-ink-strong);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .14s ease, border-color .14s ease, transform .08s ease;
+}
+
+.mlab-btn:hover:not(:disabled) {
+  background: var(--mlab-accent-soft);
+}
+
+.mlab-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mlab-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.mlab-btn--primary {
+  border-color: transparent;
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+}
+
+.mlab-btn--primary:hover:not(:disabled) {
+  background: var(--mlab-brand);
+  filter: brightness(1.07);
+}
+
+.mlab-btn--sm {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.mlab-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mlab-kpi {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 16px;
+  background: var(--mlab-card);
+}
+
+.mlab-kpi span {
+  color: var(--mlab-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mlab-kpi strong {
+  color: var(--mlab-ink-strong);
+  font-family: var(--mlab-font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.mlab-kpi small {
+  color: var(--mlab-muted);
+  font-size: 11.5px;
+}
+
+.mlab-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.mlab-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 16px;
+  background: var(--mlab-card);
+  min-width: 0;
+}
+
+.mlab-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--mlab-border);
+}
+
+body:not(.admin-body) .mlab-panel-head h3 {
+  margin: 0;
+  font-family: var(--mlab-font-serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.mlab-panel-head small {
+  display: block;
+  color: var(--mlab-muted);
+  font-size: 12px;
+}
+
+.mlab-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mlab-elevated);
+  color: var(--mlab-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.mlab-pill--brand {
+  background: color-mix(in srgb, var(--mlab-brand) 16%, var(--mlab-card));
+  color: var(--mlab-brand);
+}
+
+.mlab-pill--success {
+  background: var(--mlab-success-bg);
+  color: var(--mlab-success-fg);
+}
+
+.mlab-pill--warn {
+  background: var(--mlab-warn-bg);
+  color: var(--mlab-warn-fg);
+}
+
+.mlab-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mlab-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 12px;
+  background: var(--mlab-bg);
+}
+
+.mlab-item-row-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.mlab-item-row-main strong {
+  color: var(--mlab-ink-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.mlab-item-row-main small {
+  color: var(--mlab-muted);
+  font-size: 12px;
+}
+
+.mlab-timeline {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mlab-timeline li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--mlab-brand);
+  border-radius: 0 10px 10px 0;
+  background: var(--mlab-bg);
+}
+
+.mlab-timeline strong {
+  color: var(--mlab-ink-strong);
+  font-size: 13px;
+}
+
+.mlab-timeline small {
+  color: var(--mlab-muted);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   3. ÉCRAN CLIENTS & FICHE 360 MARTHA
+   ========================================================================== */
+
+.mlab-crm-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mlab-crm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mlab-chip {
+  padding: 5px 11px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 999px;
+  background: var(--mlab-bg);
+  color: var(--mlab-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mlab-chip[aria-pressed="true"] {
+  border-color: var(--mlab-brand);
+  background: color-mix(in srgb, var(--mlab-brand) 14%, var(--mlab-card));
+  color: var(--mlab-ink-strong);
+}
+
+.mlab-input,
+.mlab-select {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--mlab-border-strong);
+  border-radius: 10px;
+  background: var(--mlab-bg);
+  color: var(--mlab-ink-strong);
+}
+
+.mlab-client-list {
+  display: grid;
+  gap: 6px;
+}
+
+.mlab-client-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 12px;
+  background: var(--mlab-bg);
+  color: var(--mlab-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+
+.mlab-client-card:hover {
+  border-color: var(--mlab-border-strong);
+}
+
+.mlab-client-card.is-selected {
+  border-color: var(--mlab-brand);
+  background: color-mix(in srgb, var(--mlab-brand) 9%, var(--mlab-card));
+}
+
+.mlab-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mlab-brand) 16%, var(--mlab-elevated));
+  color: var(--mlab-ink-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.mlab-client-card-info {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+}
+
+.mlab-client-card-info strong {
+  color: var(--mlab-ink-strong);
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlab-client-card-info small {
+  color: var(--mlab-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlab-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--mlab-border);
+}
+
+.mlab-profile-head .mlab-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+}
+
+.mlab-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--mlab-border);
+  overflow-x: auto;
+}
+
+.mlab-tab {
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--mlab-muted);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mlab-tab.is-active {
+  border-bottom-color: var(--mlab-brand);
+  color: var(--mlab-ink-strong);
+}
+
+.mlab-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mlab-field {
+  display: grid;
+  gap: 4px;
+  color: var(--mlab-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mlab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mlab-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mlab-brand) 14%, var(--mlab-card));
+  color: var(--mlab-ink-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mlab-inline-form {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 12px;
+  background: var(--mlab-bg);
+}
+
+.mlab-inline-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mlab-inline-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   4. ÉCRAN DEVIS MARTHA (Éditeur + Aperçu document aux couleurs & logo)
+   ========================================================================== */
+
+.mlab-quote-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mlab-quote-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mlab-catalog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mlab-quote-lines-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mlab-quote-line-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 86px 28px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 10px;
+  background: var(--mlab-bg);
+}
+
+.mlab-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mlab-stepper button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--mlab-border-strong);
+  border-radius: 7px;
+  background: var(--mlab-card);
+  color: var(--mlab-ink-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mlab-stepper span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.mlab-icon-rm {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mlab-muted);
+  cursor: pointer;
+}
+
+/* Aperçu document devis blanc haute netteté (imprimable) */
+.mlab-quote-doc {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #E2D9C5;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #1F1C18;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(24, 20, 15, .06);
+}
+
+.mlab-quote-doc-demo {
+  justify-self: start;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px dashed #B5AA97;
+  border-radius: 999px;
+  color: #6B6254;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mlab-quote-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--mlab-brand);
+}
+
+.mlab-quote-doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mlab-quote-doc-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+  font-family: var(--mlab-font-serif);
+  font-size: 18px;
+}
+
+.mlab-quote-doc-logo.has-image {
+  background: #FFFFFF;
+  border: 1px solid #E5DFD2;
+}
+
+.mlab-quote-doc-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 2px;
+}
+
+.mlab-quote-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mlab-quote-doc-table th,
+.mlab-quote-doc-table td {
+  padding: 7px 4px;
+  border-bottom: 1px solid #EFEAE0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mlab-quote-doc-table th:first-child,
+.mlab-quote-doc-table td:first-child {
+  text-align: left;
+}
+
+.mlab-quote-doc-table th {
+  color: #776E60;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mlab-quote-doc-totals {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.mlab-quote-doc-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mlab-quote-doc-totals dt { color: #776E60; }
+.mlab-quote-doc-totals dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.mlab-quote-doc-totals .is-grand {
+  padding-top: 7px;
+  border-top: 1px solid #DDD4C1;
+  font-size: 16px;
+}
+
+.mlab-quote-doc-totals .is-grand dt,
+.mlab-quote-doc-totals .is-grand dd {
+  color: #171717;
+  font-weight: 750;
+}
+
+.mlab-quote-schedule {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FAF7F0;
+  font-size: 12px;
+  color: #4D463C;
+}
+
+.mlab-quote-schedule ol {
+  margin: 5px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 3px;
+}
+
+/* ==========================================================================
+   5. ÉCRAN CALENDRIER / PLANNING MARTHA (calendar-v2)
+   ========================================================================== */
+
+.mlab-cal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mlab-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mlab-cal-grid--month {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.mlab-cal-grid--day {
+  grid-template-columns: 1fr;
+}
+
+.mlab-cal-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 118px;
+  padding: 10px;
+  border: 1px solid var(--mlab-border);
+  border-radius: 12px;
+  background: var(--mlab-card);
+  color: var(--mlab-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+
+.mlab-cal-day:hover {
+  border-color: var(--mlab-border-strong);
+}
+
+.mlab-cal-day.is-selected {
+  border-color: var(--mlab-brand);
+  background: color-mix(in srgb, var(--mlab-brand) 7%, var(--mlab-card));
+  box-shadow: 0 0 0 1px var(--mlab-brand);
+}
+
+.mlab-cal-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mlab-muted);
+}
+
+.mlab-cal-day.is-today .mlab-cal-day-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--mlab-brand);
+  color: var(--mlab-on-brand);
+}
+
+.mlab-cal-event-chip {
+  display: grid;
+  gap: 1px;
+  padding: 5px 7px;
+  border-left: 3px solid var(--mlab-brand);
+  border-radius: 7px;
+  background: var(--mlab-bg);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.mlab-cal-event-chip strong {
+  color: var(--mlab-ink-strong);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mlab-cal-event-chip small {
+  color: var(--mlab-muted);
+  font-size: 10.5px;
+}
+
+/* Navigation mobile en bas du smartphone */
+.mlab-mobile-tabbar {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 8px 6px 10px;
+  border-top: 1px solid var(--mlab-border);
+  background: var(--mlab-card);
+}
+
+.mlab-mobile-tabbar button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mlab-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mlab-mobile-tabbar button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mlab-mobile-tabbar button.is-active {
+  color: var(--mlab-brand);
+  background: color-mix(in srgb, var(--mlab-brand) 12%, transparent);
+}
+
+/* ==========================================================================
+   6. MODE APERÇU TÉLÉPHONE (390 px, bascule en 1 clic sur ordinateur)
+   ========================================================================== */
+
+.mlab-app[data-mlab-viewport="mobile"] {
+  max-width: 396px;
+  border-width: 8px;
+  border-color: #18181b;
+  border-radius: 40px;
+  box-shadow: 0 32px 84px rgba(18, 16, 14, .28);
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-window-chrome {
+  display: none;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-phone-statusbar {
+  display: flex;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-shell {
+  grid-template-columns: 1fr;
+  min-height: 670px;
+  max-height: 760px;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-sidebar {
+  display: none;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-main {
+  max-height: 710px;
+  overflow: hidden;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-view {
+  overflow-y: auto;
+  padding: 14px;
+  gap: 12px;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-topbar {
+  padding: 8px 14px;
+  min-height: 50px;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-status-pill,
+.mlab-app[data-mlab-viewport="mobile"] .mlab-search-kbd {
+  display: none;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-search-wrap {
+  max-width: 185px;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-two-col,
+.mlab-app[data-mlab-viewport="mobile"] .mlab-crm-grid,
+.mlab-app[data-mlab-viewport="mobile"] .mlab-quote-split,
+.mlab-app[data-mlab-viewport="mobile"] .mlab-fields-grid {
+  grid-template-columns: 1fr;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-cal-grid,
+.mlab-app[data-mlab-viewport="mobile"] .mlab-cal-grid--month {
+  grid-template-columns: 1fr;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-cal-day {
+  min-height: 0;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-quote-line-row {
+  grid-template-columns: minmax(0, 1fr) auto 28px;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-quote-line-row > :nth-child(1) {
+  grid-column: 1 / -1;
+}
+
+.mlab-app[data-mlab-viewport="mobile"] .mlab-mobile-tabbar {
+  display: grid;
+}
+
+/* Responsive réel sur petit écran */
+@media (max-width: 960px) {
+  .mlab-shell {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .mlab-sidebar {
+    display: none;
+  }
+  .mlab-mobile-tabbar {
+    display: grid;
+  }
+  .mlab-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mlab-two-col,
+  .mlab-crm-grid,
+  .mlab-quote-split {
+    grid-template-columns: 1fr;
+  }
+  .mlab-cal-grid,
+  .mlab-cal-grid--month {
+    grid-template-columns: 1fr;
+  }
+  .mlab-cal-day {
+    min-height: 0;
+  }
+  .mlab-status-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mlab-app[data-mlab-viewport="mobile"] {
+    max-width: 100%;
+    border-width: 1px;
+    border-color: var(--mlab-border-strong);
+    border-radius: 18px;
+  }
+  .mlab-app[data-mlab-viewport="mobile"] .mlab-phone-statusbar {
+    display: none;
+  }
+  .mlab-viewport-switch {
+    display: none;
+  }
+  .mlab-view {
+    padding: 14px;
+  }
+  .mlab-fields-grid {
+    grid-template-columns: 1fr;
+  }
+  .mlab-quote-line-row {
+    grid-template-columns: minmax(0, 1fr) auto 28px;
+  }
+  .mlab-quote-line-row > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Impression propre du devis seul depuis le studio Martha */
+@media print {
+  body.mlab-printing-quote * {
+    visibility: hidden;
+  }
+  body.mlab-printing-quote .mlab-quote-doc,
+  body.mlab-printing-quote .mlab-quote-doc * {
+    visibility: visible;
+  }
+  body.mlab-printing-quote .mlab-quote-doc {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mlab-app,
+  .mlab-app *,
+  .lab-generator-elite * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   7. LES 3 DÉMONSTRATIONS COMPLÈTES AU NIVEAU MARTHA (Lot 2)
+   ========================================================================== */
+
+.lab-app[data-lab-theme="martha"] {
+  --lab-brand: #a86d1d;
+  --lab-brand-text: #ffffff;
+  --ink: #2A2420;
+  --muted: #756B5D;
+  --emet-ink-soft: #4F473D;
+  --line: #E8DFCC;
+  --white: #FFFDF9;
+  font-family: 'MarthaGeist', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  border: 1px solid #D9CCA9;
+  border-radius: 22px;
+  background: #FBFAF7;
+  box-shadow: 0 24px 64px rgba(42, 36, 32, .12);
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 16px;
+  border-bottom: 1px solid #E8DFCC;
+  background: #FFFDF9;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 22px;
+  border-bottom: 1px solid #E8DFCC;
+  background: linear-gradient(90deg, #FFFDF9 0%, color-mix(in srgb, var(--lab-brand) 7%, #FFFDF9) 100%);
+  color: #171717;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--lab-brand);
+  color: var(--lab-brand-text);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--lab-brand) 26%, transparent);
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-logo.has-image {
+  background: #FFFFFF;
+  border: 1px solid #E8DFCC;
+  box-shadow: none;
+  padding: 3px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-initial {
+  color: var(--lab-brand-text);
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-name {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #171717;
+  letter-spacing: -.01em;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+  padding: 3px;
+  border: 1px solid #E8DFCC;
+  border-radius: 11px;
+  background: #FBFAF7;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-nav a {
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: #756B5D;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .14s ease, color .14s ease;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-nav a:hover {
+  background: #F5EEE0;
+  color: #171717;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-nav a[aria-current="page"] {
+  background: var(--lab-brand);
+  color: var(--lab-brand-text);
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-tag {
+  margin-left: 0;
+  padding: 4px 10px;
+  border: 1px solid #E8DFCC;
+  background: #F8F0E2;
+  color: #6B5324;
+  font-size: 11.5px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-app-body {
+  padding: clamp(16px, 2.5vw, 24px);
+}
+
+.lab-app[data-lab-theme="martha"] .lab-panel {
+  border: 1px solid #E8DFCC;
+  border-radius: 16px;
+  background: #FFFDF9;
+  box-shadow: 0 6px 20px rgba(42, 36, 32, .035);
+}
+
+body:not(.admin-body) .lab-app[data-lab-theme="martha"] .lab-panel h3 {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #171717;
+  letter-spacing: -.015em;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-panel input:not([type=checkbox]):not([type=radio]),
+.lab-app[data-lab-theme="martha"] .lab-panel select,
+.lab-app[data-lab-theme="martha"] .lab-panel textarea {
+  border-color: #DFD3B9;
+  background: #FBFAF7;
+  color: #171717;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-price {
+  border: 1px solid #E8DFCC;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FAF5EB 0%, color-mix(in srgb, var(--lab-brand) 8%, #FFFDF9) 100%);
+  padding: 16px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-price-total strong {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #171717;
+}
+
+.lab-demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lab-demo-chip {
+  padding: 6px 11px;
+  border: 1px solid #DFD3B9;
+  border-radius: 999px;
+  background: #FBFAF7;
+  color: #4F473D;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+
+.lab-demo-chip:hover {
+  border-color: var(--lab-brand);
+  color: #171717;
+}
+
+.lab-demo-chip[aria-pressed="true"] {
+  border-color: var(--lab-brand);
+  background: var(--lab-brand);
+  color: var(--lab-brand-text);
+}
+
+.lab-owner-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lab-owner-kpi {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #E8DFCC;
+  border-radius: 12px;
+  background: #FBFAF7;
+}
+
+.lab-owner-kpi span {
+  color: #756B5D;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lab-owner-kpi strong {
+  color: #171717;
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-demo-journal {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.lab-demo-journal li {
+  padding: 8px 10px;
+  border-left: 2px solid var(--lab-brand);
+  border-radius: 0 8px 8px 0;
+  background: #FBFAF7;
+  font-size: 12.5px;
+  color: #4F473D;
+}
+
+/* Devis Martha */
+.lab-app[data-lab-theme="martha"] .lab-quote-preview {
+  background: #F5EFE3;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-doc {
+  border: 1px solid #DFD3B9;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(42, 36, 32, .07);
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-doc-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-doc-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+  background: var(--lab-brand);
+  color: var(--lab-brand-text);
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 18px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-doc-logo.has-image {
+  background: #FFFFFF;
+  border: 1px solid #E8DFCC;
+  padding: 2px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-doc-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-quote-grand dd {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* Planning Martha */
+.lab-app[data-lab-theme="martha"] .lab-stat {
+  border: 1px solid #E8DFCC;
+  border-radius: 14px;
+  background: #FFFDF9;
+  padding: 14px 16px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-stat strong {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #171717;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-planning-table th {
+  color: #756B5D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-planning-table tbody th {
+  text-transform: none;
+  letter-spacing: 0;
+  color: #171717;
+  font-size: 13.5px;
+}
+
+.lab-app[data-lab-theme="martha"] .lab-planning-table td {
+  border: 1px solid #EDE5D4;
+  background: #FBFAF7;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.lab-slot-bar {
+  display: block;
+  height: 5px;
+  margin: 5px 0 3px;
+  border-radius: 999px;
+  background: #E8DFCC;
+  overflow: hidden;
+}
+
+.lab-slot-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lab-brand);
+  transition: width .2s ease;
+}
+
+.lab-slot-bar.is-full i {
+  background: #b84435;
+}
+
+.lab-brand-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.lab-brand-preset {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch, #a86d1d);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14);
+}
+
+.lab-brand-preset[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink);
+}
+
+.lab-example-banner-inline {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .lab-app[data-lab-theme="martha"] .lab-app-nav {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lab-app[data-lab-theme="martha"] .lab-app-nav a {
+    flex: 1;
+    text-align: center;
+  }
+  .lab-owner-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   8. GALERIE DES 20 ÉCRANS & HUB /LAB AU NIVEAU MARTHA (Lot 3)
+   ========================================================================== */
+
+/* Bannière vedette du générateur élite sur /lab */
+.lab-studio-spotlight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-bottom: 32px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(232, 184, 79, .45);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #FFFDF9 0%, #F7EFE0 100%);
+  color: #2A2420;
+  box-shadow: 0 22px 54px rgba(24, 20, 15, .16);
+}
+
+.lab-studio-spotlight-copy {
+  display: grid;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.lab-studio-spotlight-copy .eyebrow {
+  margin: 0;
+  color: #A86D1D;
+}
+
+body:not(.admin-body) .lab-studio-spotlight-copy h2 {
+  margin: 0;
+  color: #171717;
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.lab-studio-spotlight-copy p:not(.eyebrow) {
+  margin: 0;
+  color: #4F473D;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lab-studio-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.lab-studio-spotlight-actions .button-gold {
+  border-color: transparent;
+  background: #A86D1D;
+  color: #FFFFFF;
+}
+
+.lab-studio-spotlight-actions .button-gold:hover {
+  background: #8E5B16;
+  color: #FFFFFF;
+}
+
+/* Les 20 écrans de la galerie passent en finition Martha Ivoire clair par défaut */
+.lab-examples .lab-screen {
+  --ls-bg: #FBFAF7;
+  --ls-raised: #F6F0E4;
+  --ls-surface: #FFFDF9;
+  --ls-surface-2: #F4ECDC;
+  --ls-hover: #ECE1CC;
+  --ls-ink: #171717;
+  --ls-ink-2: #2A2420;
+  --ls-soft: #5F5649;
+  --ls-muted: #786E60;
+  --ls-line: #E8DFCC;
+  --ls-line-strong: #D9CCA9;
+  --ls-gold: var(--generator-main, #a86d1d);
+  --ls-gold-bright: var(--generator-accent, #8e5b16);
+  --ls-amber: #b85d19;
+  color-scheme: light;
+  font-family: 'MarthaGeist', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.lab-examples .ls-window {
+  grid-template-columns: 172px minmax(0, 1fr);
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 18px;
+  background: var(--ls-bg);
+  box-shadow: 0 20px 52px rgba(42, 36, 32, .11);
+}
+
+.lab-examples .ls-titlebar {
+  background: #FFFDF9;
+  border-bottom: 1px solid var(--ls-line);
+}
+
+.lab-examples .ls-dots i {
+  background: #D9CCA9;
+}
+
+.lab-examples .ls-nav {
+  background: #FFFDF9;
+  border-right: 1px solid var(--ls-line);
+  padding: 16px 12px;
+}
+
+.lab-examples .ls-brand-name {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ls-ink);
+}
+
+.lab-examples .ls-nav li {
+  border-radius: 9px;
+  color: var(--ls-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.lab-examples .ls-nav li.is-active {
+  background: color-mix(in srgb, var(--ls-gold) 13%, #FFFDF9);
+  color: var(--ls-ink);
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--ls-gold);
+}
+
+.lab-examples .ls-nav li:not(.is-active):hover {
+  background: #F8F0E2;
+  color: var(--ls-ink);
+}
+
+.lab-examples .ls-main {
+  background: #FBFAF7;
+  padding: 20px 22px 22px;
+}
+
+body:not(.admin-body) .lab-examples .lab-screen .ls-title {
+  font-family: 'MarthaSerif', Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ls-ink);
+}
+
+.lab-examples .lab-screen .ls-button-gold:not(:disabled) {
+  background: var(--ls-gold);
+  color: var(--generator-on-main, #ffffff);
+}
+
+.lab-examples .lab-screen .ls-button-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ls-gold) 25%, transparent);
+}
+
+.lab-examples .lab-screen .ls-badge.is-positive {
+  border-color: color-mix(in srgb, var(--ls-gold) 50%, var(--ls-line));
+  background: color-mix(in srgb, var(--ls-gold) 13%, #FFFDF9);
+  color: var(--ls-ink);
+}
+
+.lab-examples .lab-screen .ls-badge.is-warning,
+.lab-examples .lab-screen .ls-alert {
+  border-color: #E5B97F;
+  background: #FDF1DF;
+  color: #82490D;
+}
+
+.lab-examples .lab-screen .ls-tag {
+  background: color-mix(in srgb, var(--ls-gold) 14%, #FFFDF9);
+  color: var(--ls-ink);
+}
+
+.lab-examples .lab-screen .ls-avatar {
+  background: color-mix(in srgb, var(--ls-gold) 15%, #FFFDF9);
+  border-color: var(--ls-line-strong);
+  color: var(--ls-ink);
+}
+
+.lab-examples .lab-screen .ls-kpis div,
+.lab-examples .lab-screen .ls-kpi-card,
+.lab-examples .lab-screen .ls-rows li,
+.lab-examples .lab-screen .ls-day,
+.lab-examples .lab-screen .ls-box,
+.lab-examples .lab-screen .ls-checklist,
+.lab-examples .lab-screen .ls-tasks li,
+.lab-examples .lab-screen .ls-timeline li {
+  background: #FFFDF9;
+  border-color: var(--ls-line);
+}
+
+.lab-examples .lab-screen .ls-kpi-value,
+.lab-examples .lab-screen .ls-big,
+.lab-examples .lab-screen .ls-percent {
+  color: var(--ls-gold);
+  font-family: 'MarthaSerif', Georgia, serif;
+}
+
+.lab-examples .lab-screen .ls-event {
+  background: #FBFAF7;
+  border-color: var(--ls-line-strong);
+}
+
+.lab-examples .lab-screen .ls-event-time {
+  color: var(--ls-gold);
+}
+
+.lab-examples .lab-screen .ls-table-wrap {
+  background: #FFFDF9;
+  border-color: var(--ls-line);
+}
+
+.lab-examples .lab-screen .ls-table th {
+  background: #F6F0E4;
+  color: var(--ls-muted);
+}
+
+.lab-examples .lab-screen :is(input, select) {
+  background: #FFFDF9;
+  border-color: var(--ls-line-strong);
+  color: var(--ls-ink);
+}
+
+.lab-examples .lab-screen .ls-segmented {
+  background: #F4ECDC;
+}
+
+.lab-examples .lab-screen .ls-segmented button[aria-pressed="true"] {
+  background: #FFFDF9;
+  color: var(--ls-ink);
+  box-shadow: 0 2px 6px rgba(42, 36, 32, .08);
+}
+
+.lab-examples .lab-screen .ls-toast {
+  background: #171717;
+  color: #FBFAF7;
+  border-color: color-mix(in srgb, var(--ls-gold) 55%, #171717);
+}
+
+.lab-examples .lab-screen .ls-stamp {
+  color: #82490D;
+  border-color: #C77C2E;
+}
+
+/* Mode Sombre studio sur la galerie (quand activé dans le générateur élite) */
+.lab-examples[data-gallery-theme="sombre"] .lab-screen {
+  --ls-bg: #0B0C0E;
+  --ls-raised: #111317;
+  --ls-surface: #15181C;
+  --ls-surface-2: #1D2127;
+  --ls-hover: #242931;
+  --ls-ink: #ECEFF2;
+  --ls-ink-2: #D8DDE3;
+  --ls-soft: #9DA4AD;
+  --ls-muted: #8A929C;
+  --ls-line: rgba(157, 164, 173, .18);
+  --ls-line-strong: rgba(157, 164, 173, .38);
+  --ls-gold-bright: var(--generator-accent, #f1c982);
+  color-scheme: dark;
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-titlebar {
+  background: linear-gradient(180deg, #16181b, #111315);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-dots i {
+  background: rgba(157, 164, 173, .32);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-nav {
+  background: var(--ls-raised);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-nav li.is-active {
+  background: var(--ls-surface-2);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-nav li:not(.is-active):hover {
+  background: rgba(255, 255, 255, .04);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .ls-main {
+  background: var(--ls-surface);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen :is(.ls-kpis div, .ls-kpi-card, .ls-rows li, .ls-day, .ls-box, .ls-checklist, .ls-tasks li, .ls-timeline li, .ls-table-wrap, input, select) {
+  background: var(--ls-raised);
+  border-color: var(--ls-line);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen :is(.ls-table th, .ls-event, .ls-segmented) {
+  background: var(--ls-surface-2);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-segmented button[aria-pressed="true"] {
+  background: var(--ls-hover);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-badge.is-positive,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-tag,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-avatar {
+  background: color-mix(in srgb, var(--ls-gold) 18%, var(--ls-surface-2));
+  color: var(--ls-ink);
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-badge.is-warning,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-alert {
+  background: rgba(240, 179, 106, .12);
+  border-color: rgba(240, 179, 106, .55);
+  color: #F5C58A;
+}
+
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-kpi-value,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-big,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-percent,
+.lab-examples[data-gallery-theme="sombre"] .lab-screen .ls-event-time {
+  color: var(--ls-gold-bright);
+}
+
+@media (max-width: 640px) {
+  .lab-examples .ls-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
