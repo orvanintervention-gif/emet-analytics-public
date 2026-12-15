@@ -8,7 +8,7 @@
 @section('content')
 <main id="contenu" class="content-page machine-page">
     <section class="page-hero shell">
-        <p class="eyebrow">Filmé en direct le 30 novembre 2026</p>
+        <p class="eyebrow">Filmé sur de vrais chantiers, du 30 novembre au 15 décembre 2026</p>
         <h1>La machine du cerveau</h1>
         <p class="page-lead">L’environnement de travail du fondateur d’ÉMET Analytics, filmé tel qu’il tourne. Regardez la vidéo, ou lisez son récapitulatif écrit, scène par scène, juste en dessous.</p>
     </section>

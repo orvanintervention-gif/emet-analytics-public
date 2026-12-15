@@ -198,14 +198,14 @@ class ParticuliersTest extends TestCase
             $html = (string) $this->get($url)->assertOk()->getContent();
             $this->assertStringContainsString(e(MachineVideo::TITLE), $html, $url);
             $this->assertStringContainsString(e(MachineVideo::DESCRIPTION), $html, $url);
-            $this->assertMatchesRegularExpression('#<video controls preload="metadata" playsinline poster="[^"]+/images/la-machine-du-cerveau-emet-analytics\.jpg"#', $html, $url);
+            $this->assertMatchesRegularExpression('#<video controls preload="metadata" playsinline poster="[^"]+/images/la-machine-du-cerveau-emet-analytics\.jpg\?v=\d{8}"#', $html, $url);
             $this->assertStringNotContainsString('autoplay', $html, $url);
-            $this->assertStringContainsString('/videos/la-machine-du-cerveau-emet-analytics.mp4" type="video/mp4"', $html, $url);
-            $this->assertStringContainsString('/videos/la-machine-du-cerveau-emet-analytics.webm" type="video/webm"', $html, $url);
+            $this->assertStringContainsString('/videos/la-machine-du-cerveau-emet-analytics.mp4?v='.MachineVideo::VERSION.'" type="video/mp4"', $html, $url);
+            $this->assertStringContainsString('/videos/la-machine-du-cerveau-emet-analytics.webm?v='.MachineVideo::VERSION.'" type="video/webm"', $html, $url);
             $this->assertStringContainsString('<track kind="subtitles" src="', $html, $url);
             $this->assertStringContainsString('<details class="machine-video-recap" open>', $html, $url);
             $this->assertStringContainsString('<summary>Lire le récapitulatif de la vidéo</summary>', $html, $url);
-            foreach (['Antigravity', 'Codex', '790 €', 'agent Claude', 'Chrome', 'Mozilla', 'Security Headers', 'ORVAN', 'Martha', 'dépôt public de preuves', 'aucun humain ne l’a cliqué'] as $fact) {
+            foreach (['Néon', 'Codex', 'ChatGPT', 'agent Claude', 'Chrome', 'Mozilla', 'Security Headers', 'Martha', '347 tests réussis', 'Oui, fusionne'] as $fact) {
                 $this->assertStringContainsString(e($fact), $html, $url.' : '.$fact);
             }
             preg_match('#<figure class="machine-video".*?</figure>#s', $html, $block);
@@ -219,7 +219,8 @@ class ParticuliersTest extends TestCase
         foreach (['videos/la-machine-du-cerveau-emet-analytics.mp4', 'videos/la-machine-du-cerveau-emet-analytics.webm', 'videos/la-machine-du-cerveau-emet-analytics.vtt', 'images/la-machine-du-cerveau-emet-analytics.jpg', 'images/la-machine-du-cerveau-emet-analytics.webp'] as $file) {
             $this->assertFileExists(public_path($file));
         }
-        $this->assertLessThan(25 * 1024 * 1024, filesize(public_path('videos/la-machine-du-cerveau-emet-analytics.mp4')));
+        // 4 min 54 depuis le 15/12/2026 (3 min 02 avant) : la limite suit la durée, à débit égal.
+        $this->assertLessThan(40 * 1024 * 1024, filesize(public_path('videos/la-machine-du-cerveau-emet-analytics.mp4')));
         $this->assertStringStartsWith('WEBVTT', (string) file_get_contents(public_path('videos/la-machine-du-cerveau-emet-analytics.vtt')));
         // Lecture progressive : l'index (moov) est placé avant les données (faststart).
         $head = (string) file_get_contents(public_path('videos/la-machine-du-cerveau-emet-analytics.mp4'), false, null, 0, 4096);
@@ -238,11 +239,11 @@ class ParticuliersTest extends TestCase
             $this->assertNotNull($video, $url);
             $this->assertSame(MachineVideo::TITLE, $video['name']);
             $this->assertSame(MachineVideo::DESCRIPTION, $video['description']);
-            $this->assertSame('2026-11-30', $video['uploadDate']);
-            $this->assertSame('PT3M2S', $video['duration']);
-            $this->assertStringEndsWith('/videos/la-machine-du-cerveau-emet-analytics.mp4', $video['contentUrl']);
-            $this->assertStringEndsWith('/images/la-machine-du-cerveau-emet-analytics.jpg', $video['thumbnailUrl'][0]);
-            $this->assertStringContainsString('Codex dépose une offre à 790 €', $video['transcript']);
+            $this->assertSame('2026-12-15', $video['uploadDate']);
+            $this->assertSame('PT4M54S', $video['duration']);
+            $this->assertStringEndsWith('/videos/la-machine-du-cerveau-emet-analytics.mp4?v='.MachineVideo::VERSION, $video['contentUrl']);
+            $this->assertStringEndsWith('/images/la-machine-du-cerveau-emet-analytics.jpg?v='.MachineVideo::VERSION, $video['thumbnailUrl'][0]);
+            $this->assertStringContainsString('Codex audite et corrige', $video['transcript']);
             $this->assertDoesNotMatchRegularExpression('/d[ée]mo|\bv6\b|\bLab\b/iu', json_encode($video, JSON_UNESCAPED_UNICODE));
             // Même jeton CSP que la page : le bloc est autorisé par la politique stricte, comme les scripts du site.
             preg_match("/'nonce-([^']+)'/", (string) $response->headers->get('Content-Security-Policy'), $nonce);

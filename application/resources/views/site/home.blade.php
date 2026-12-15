@@ -62,13 +62,13 @@
         <div class="machine-teaser-inner">
             <a class="machine-teaser-poster" href="{{ route('machine') }}" aria-label="Voir la vidéo La machine du cerveau et lire son récapitulatif">
                 <picture>
-                    <source srcset="{{ asset('images/la-machine-du-cerveau-emet-analytics.webp') }}" type="image/webp">
-                    <img src="{{ asset('images/la-machine-du-cerveau-emet-analytics.jpg') }}" alt="Image d’aperçu de la vidéo : l’écran de l’ordinateur du fondateur d’ÉMET, avec ses agents IA au travail" loading="lazy" width="1280" height="720">
+                    <source srcset="{{ \App\Support\MachineVideo::files()['poster_webp'] }}" type="image/webp">
+                    <img src="{{ \App\Support\MachineVideo::files()['poster'] }}" alt="Image d’aperçu de la vidéo : l’écran de l’ordinateur du fondateur d’ÉMET, avec ses agents IA au travail" loading="lazy" width="1280" height="720">
                 </picture>
                 <span class="machine-teaser-play" aria-hidden="true">▶</span>
             </a>
             <div class="machine-teaser-copy">
-                <p class="emet-film-eyebrow">Vidéo · {{ \App\Support\MachineVideo::DURATION_LABEL }} · filmée en direct</p>
+                <p class="emet-film-eyebrow">Vidéo · {{ \App\Support\MachineVideo::DURATION_LABEL }} · filmée sur de vrais chantiers</p>
                 <h2 id="machine-teaser-title">{{ \App\Support\MachineVideo::TITLE }}</h2>
                 <p>{{ \App\Support\MachineVideo::DESCRIPTION }}</p>
                 <div class="machine-teaser-actions">
