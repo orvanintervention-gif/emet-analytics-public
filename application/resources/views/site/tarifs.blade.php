@@ -29,7 +29,7 @@
                 <p class="pricing-card-price">{{ $founderPrice }}&nbsp;€</p>
                 <p class="pricing-card-for">Votre première application de gestion.</p>
                 <ul><li>3 fonctions métier écrites avec vous, l’IA et le socle</li><li>La connexion API nécessaire à ces fonctions</li><li>La passation IA : on vous apprend à la faire évoluer</li><li>Délai : 7 à 15 jours après validation écrite du périmètre</li></ul>
-                <p class="pricing-card-proof">Preuve : <a href="{{ route('projects.orvan.figures') }}">ORVAN en chiffres</a> et <a href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">le dépôt de preuves <span aria-hidden="true">↗</span></a></p>
+                <p class="pricing-card-proof">Preuve : <a href="{{ route('projects.orvan.figures') }}">ORVAN en chiffres</a> et <a href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">le dépôt de preuves <span aria-hidden="true">↗</span></a></p>
                 <a class="button button-gold" href="{{ route('offers.founder') }}">Voir l’Édition Fondateur</a>
             </article>
             <article class="offer-card pricing-card">
@@ -47,7 +47,7 @@
                 <p class="pricing-card-proof">Preuve : <a href="{{ route('projects.show', 'orvan-intervention') }}">ORVAN, qui tourne depuis juin 2026</a></p>
             </article>
         </div>
-        <p class="pricing-why"><strong>Moins cher, parce que déjà construit et testé : vous ne payez que ce qui vous est propre.</strong> Nous avons d’abord construit pour nous. Le socle de notre application Martha (environ 133&nbsp;000 lignes de moteur, 4&nbsp;056 tests automatiques) et les briques de notre plateforme ORVAN (prix calculé, paiement, suivi) existent déjà et sont testés. Ce n’est pas un rabais : c’est du réemploi.</p>
+        <p class="pricing-why"><strong>Moins cher, parce que déjà construit et testé : vous ne payez que ce qui vous est propre.</strong> Nous avons d’abord construit pour nous. Le socle de notre application Martha (environ 133&nbsp;000 lignes de moteur, 4&nbsp;105 tests automatiques) et les briques de notre plateforme ORVAN (prix calculé, paiement, suivi) existent déjà et sont testés. Ce n’est pas un rabais : c’est du réemploi.</p>
         <p class="offer-disclaimer">Vous êtes un particulier ? <a class="inline-link" href="{{ route('particuliers') }}">Voir ÉMET Particuliers : votre IA installée avec vous, à distance ou sur place en option <span aria-hidden="true">→</span></a></p>
         <p class="offer-disclaimer">Une plateforme de la taille d’ORVAN (plusieurs rôles, affectation, finance…) : de 14&nbsp;490 à 23&nbsp;490&nbsp;€ à titre indicatif, puis un devis par étapes après le cadrage. Nous ne promettons jamais le prix d’un gros projet sans cadrage. Tous nos prix : {{ $vat }}.</p>
     </section>
@@ -130,7 +130,7 @@
             <div class="section-heading"><p class="eyebrow">Avant de signer</p><h2 id="pricing-trust-title">Vous savez ce que vous achetez.</h2></div>
             <ul class="pricing-trust">
                 <li><strong>Un cadrage écrit :</strong> les fonctions, les exclusions, le prix et le calendrier, avant toute commande.</li>
-                <li><strong>Un dépôt public de preuves :</strong> nos relevés techniques et chiffres vérifiables sur <a class="inline-link" href="{{ route('projects.orvan.figures') }}">ORVAN en chiffres</a> et sur <a class="inline-link" href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>.</li>
+                <li><strong>Un dépôt public de preuves :</strong> nos relevés techniques et chiffres vérifiables sur <a class="inline-link" href="{{ route('projects.orvan.figures') }}">ORVAN en chiffres</a> et sur <a class="inline-link" href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>.</li>
                 <li><strong>Un paiement par étapes :</strong> pour l’Édition Fondateur, 30 % à la commande, 40 % à la version de test, 30 % à la livraison ; pour Pro et Plateforme, des jalons fixés au devis.</li>
                 <li><strong>Des preuves en ligne :</strong> ORVAN et Martha tournent aujourd’hui, et vous pouvez les ouvrir.</li>
                 <li><strong>Une comparaison franche :</strong> un logiciel du marché suffit parfois ; <a class="inline-link" href="{{ route('pages.comparison') }}">le comparatif</a> dit quand.</li>

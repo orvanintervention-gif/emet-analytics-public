@@ -4,6 +4,7 @@
 <main class="content-page" id="contenu">
     <section class="page-hero shell">
         <p class="eyebrow">{{ $page['eyebrow'] }}</p><h1>{{ $page['title'] }}</h1><p class="page-lead">{{ $page['description'] }}</p>
+        @isset($page['author'])@include('site.partials.author-line', ['prefix' => $page['author']])@endisset
         @if (($page['draft'] ?? false) && auth()->check() && auth()->user()->is_admin)
             <div class="draft-notice" role="note">
                 <strong>À finaliser avant l’ouverture commerciale.</strong>

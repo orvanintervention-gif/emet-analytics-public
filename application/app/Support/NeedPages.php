@@ -52,7 +52,7 @@ class NeedPages
                 'answer' => 'Les conflits se découvrent trop tard quand le planning est dans la tête ou dans un tableur qui accepte tout. La solution : un planning qui connaît la charge de chaque journée et les compétences de chaque équipe, et qui refuse ce qui ne tient pas.',
                 'steps' => [
                     ['label' => 'En ligne sur ORVAN', 'text' => 'ORVAN coordonne les demandes, les compétences, les zones et les créneaux d’intervention dans un même dossier vérifié par plus de 1 000 tests automatiques.', 'demo' => 'planning', 'route' => 'projects.orvan.figures', 'button' => 'Voir ORVAN en chiffres'],
-                    ['label' => 'Relevés techniques publics', 'text' => 'Consultez les preuves techniques publiques de nos applications et de leurs tests automatisés.', 'demo' => 'planning-preuves', 'external_url' => 'https://github.com/orvanintervention-gif/preuves-techniques', 'button' => 'Consulter le dépôt de preuves'],
+                    ['label' => 'Relevés techniques publics', 'text' => 'Consultez les preuves techniques publiques de nos applications et de leurs tests automatisés.', 'demo' => 'planning-preuves', 'external_url' => 'https://github.com/sasha-bellalou/preuves-techniques', 'button' => 'Consulter le dépôt de preuves'],
                 ],
                 'note' => null,
                 'enough' => ['title' => 'Quand un agenda partagé suffit', 'text' => 'Peu d’intervenants, peu de contraintes.'],

@@ -6,7 +6,7 @@
     <div class="lab-examples-head">
         <p class="eyebrow">Galerie · {{ count($examples) }} {{ count($examples) > 1 ? 'écrans' : 'écran' }} d’application</p>
         <h2 id="lab-examples-title">De vrais écrans, à essayer en un clic.</h2>
-        <p>Chaque écran est une application de démonstration, sur des données fictives : cliquez directement dedans. La fonction montrée existe dans Martha, notre application de gestion, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif. Votre application porte votre marque, pas la nôtre.</p>
+        <p>Chaque écran est une application de démonstration, sur des données fictives : cliquez directement dedans. La fonction montrée existe dans Martha, notre application de gestion, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif. Votre application porte votre marque, pas la nôtre.</p>
     </div>
 
     @if (count($exampleCategories) > 1)

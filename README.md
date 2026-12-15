@@ -3,10 +3,10 @@
 Ce dépôt contient le code de l’application qui fait tourner le site **https://emet-analytics.com** :
 le site public d’ÉMET Analytics (studio d’ingénierie logicielle) et son espace de gestion privé.
 
-Auteur : Sasha Bellalou.
+Auteur : Sasha Bellalou, architecte de systèmes d’IA · fondateur d’ÉMET Analytics ([sa page](https://emet-analytics.com/sasha-bellalou)).
 
 Le code est publié pour être lu : il montre la façon de construire, de tester et de sécuriser une application
-web réelle, en production. Aucune licence n’est accordée à ce stade : tous droits réservés.
+web réelle, en production. Tous droits réservés, lecture autorisée : voir le fichier [LICENSE](LICENSE).
 
 ---
 

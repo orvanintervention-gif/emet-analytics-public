@@ -26,7 +26,7 @@ class NeedAndComparisonPagesTest extends TestCase
     {
         foreach ([
             '/de-la-demande-au-devis' => ['https://orvan-intervention.fr/', route('projects.orvan.figures')],
-            '/planning-interventions-sans-conflit' => [route('projects.orvan.figures'), 'https://github.com/orvanintervention-gif/preuves-techniques'],
+            '/planning-interventions-sans-conflit' => [route('projects.orvan.figures'), 'https://github.com/sasha-bellalou/preuves-techniques'],
         ] as $url => $expectedLinks) {
             $html = (string) $this->get($url)->assertOk()->getContent();
             foreach ($expectedLinks as $link) {

@@ -20,7 +20,7 @@
     $scenarios = [
         ['title' => 'De la demande au devis', 'demo' => 'https://orvan-intervention.fr/', 'external' => true, 'demoLabel' => 'ORVAN en ligne', 'by_hand' => '4 champs à taper (29 caractères) et 1 choix dans une liste, en lisant un message libre', 'with_app' => '0 caractère à taper : 1 case à cocher et 1 bouton', 'rule' => 'On compte les caractères à taper pour recopier « Boulangerie exemple », « Ville B », « 2 » et « 18 », et les choix à faire ; on ne compte ni les espaces de mise en forme ni la relecture.'],
         ['title' => 'De la demande au planning', 'demo' => route('projects.orvan.figures'), 'external' => false, 'demoLabel' => 'ORVAN en chiffres', 'by_hand' => '4 informations à recopier dans l’agenda (le client, le lieu, la durée, l’équipe), puis le temps de route à calculer de tête', 'with_app' => '1 choix d’équipe et d’heure, ou 1 clic sur « Meilleur créneau » ; la route est comptée par l’application', 'rule' => 'On compte les informations de la demande qui doivent réapparaître dans l’agenda, et les calculs laissés à la personne.'],
-        ['title' => 'De l’intervention au compte rendu', 'demo' => 'https://github.com/orvanintervention-gif/preuves-techniques', 'external' => true, 'demoLabel' => 'le dépôt public de preuves', 'by_hand' => 'le compte rendu retapé le soir : 5 informations (la référence, le client, les horaires, les points faits, le constat)', 'with_app' => '0 information retapée : le compte rendu arrive au bureau depuis le téléphone', 'rule' => 'On compte les informations qui figurent sur le carnet de l’intervenant et doivent être recopiées au bureau.'],
+        ['title' => 'De l’intervention au compte rendu', 'demo' => 'https://github.com/sasha-bellalou/preuves-techniques', 'external' => true, 'demoLabel' => 'le dépôt public de preuves', 'by_hand' => 'le compte rendu retapé le soir : 5 informations (la référence, le client, les horaires, les points faits, le constat)', 'with_app' => '0 information retapée : le compte rendu arrive au bureau depuis le téléphone', 'rule' => 'On compte les informations qui figurent sur le carnet de l’intervenant et doivent être recopiées au bureau.'],
     ];
 @endphp
 <main id="contenu" class="content-page barometer-page">
@@ -71,7 +71,7 @@
 
     <section class="section shell" aria-labelledby="barometer-unknown-title">
         <div class="section-heading"><p class="eyebrow">Étage 3 · ce que nous ne savons pas</p><h2 id="barometer-unknown-title">Aucune réponse de visiteurs,<br><em>et c’est voulu.</em></h2><p>Nous n’enregistrons aucune réponse de visiteurs : nous n’avons donc aucune donnée privée à publier, et nous n’inventons aucun chiffre. Pour vérifier nos propres réalisations, consultez ORVAN en ligne et ses chiffres vérifiables.</p></div>
-        <div class="project-actions"><a class="button button-gold" href="{{ route('projects.orvan.figures') }}">Voir ORVAN en chiffres</a><a class="button button-outline" href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a></div>
+        <div class="project-actions"><a class="button button-gold" href="{{ route('projects.orvan.figures') }}">Voir ORVAN en chiffres</a><a class="button button-outline" href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="section section-surface" aria-labelledby="barometer-method-title">

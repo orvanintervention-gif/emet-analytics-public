@@ -2,7 +2,7 @@
 
 @section('content')
 @php($isOrvan = $project->slug === 'orvan-intervention')
-@php($page = ['title' => $project->name, 'description' => $isOrvan ? 'ORVAN, la plateforme de services que nous avons construite et qui tourne en ligne : demande, prix, affectation, intervention, paiement et suivi.' : ($project->slug === 'martha' ? 'Martha est l’application de gestion agentique d’ÉMET, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif.' : $project->description)])
+@php($page = ['title' => $project->name, 'description' => $isOrvan ? 'ORVAN, la plateforme de services que nous avons construite et qui tourne en ligne : demande, prix, affectation, intervention, paiement et suivi.' : ($project->slug === 'martha' ? 'Martha est l’application de gestion agentique d’ÉMET, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif.' : $project->description)])
 <main id="contenu" class="content-page">
     <section class="page-hero shell project-feature-hero">
         <div class="project-feature-copy">
@@ -116,7 +116,7 @@
         <section class="section shell page-sections">
             <article class="content-card"><h2>Contexte</h2><p>{{ $project->difficulty ?: 'Projet conçu et développé sur mesure à partir de besoins réels.' }}</p></article>
             <article class="content-card"><h2>Ce que le projet montre</h2><ul>@foreach ($project->demonstrates ?? [] as $point)<li>{{ $point }}</li>@endforeach</ul></article>
-            @if ($project->slug === 'martha')<article class="content-card"><h2>Statut du produit</h2><p>Martha est l’application de gestion agentique d’ÉMET, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif. Son socle applicatif et ses espaces métier sont distincts de l’offre Édition Fondateur.</p></article>@endif
+            @if ($project->slug === 'martha')<article class="content-card"><h2>Statut du produit</h2><p>Martha est l’application de gestion agentique d’ÉMET, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif. Son socle applicatif et ses espaces métier sont distincts de l’offre Édition Fondateur.</p></article>@endif
             <article class="content-card"><h2>Fonctionnalités documentées</h2><ul>@foreach ($project->features ?? [] as $feature)<li>{{ $feature }}</li>@endforeach</ul></article>
         </section>
     @endif

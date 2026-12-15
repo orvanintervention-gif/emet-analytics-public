@@ -24,6 +24,7 @@
             <p class="eyebrow">Outil de prospection B2B · construit par ÉMET · code privé</p>
             <h1>Orvalead : trouver les bonnes entreprises, et la bonne personne à appeler.</h1>
             <p class="page-lead">Orvalead repère les entreprises qui ont un besoin daté en ce moment, vérifie qui les dirige au registre officiel, rassemble les moyens de le joindre avec leur source et leur date, puis les classe pour qu’une équipe commerciale appelle les bonnes personnes en premier.</p>
+            @include('site.partials.author-line', ['prefix' => 'Conçu par'])
             <p>L’IA propose, l’humain confirme : l’agent prépare une recherche et en affiche le coût, mais rien n’est lancé, aucun appel ni aucun e-mail ne part sans un clic de validation.</p>
             <div class="project-actions"><a class="button button-gold" href="{{ route('requests.create.project') }}">Parler d’un outil de prospection</a><span>Code privé · captures du mode démonstration</span></div>
             <p class="offer-disclaimer orvalead-private">Le code d’Orvalead n’est pas publié et l’outil n’a pas de démonstration publique. Les écrans ci-dessous sont des captures réelles de son mode démonstration, avec des données entièrement fictives (entreprises, personnes, numéros et adresses). Pourquoi&nbsp;? Orvalead travaille sur de vraies entreprises et de vrais dirigeants&nbsp;: nous ne publions jamais leurs coordonnées réelles sur ce site.</p>

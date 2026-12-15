@@ -29,6 +29,7 @@
             <p class="eyebrow">ORVAN · en chiffres</p>
             <h1>ORVAN en chiffres.</h1>
             <p class="page-lead">ORVAN est la plateforme de services que nous avons construite et qui tourne en ligne. Voici ses chiffres, de deux sortes : ceux que vous vérifiez vous-même sur le site d’ORVAN, et ceux de son code, chacun avec sa date.</p>
+            @include('site.partials.author-line', ['prefix' => 'Plateforme conçue par'])
             <p>Vous n’y trouverez ni nombre de clients, ni avis.</p>
             <div class="project-actions"><a class="button button-gold" href="{{ $orvanUrl }}" target="_blank" rel="noopener">Voir le site d’ORVAN <span aria-hidden="true">↗</span></a><a class="inline-link" href="{{ route('projects.show', 'orvan-intervention') }}">Le parcours ORVAN en détail <span aria-hidden="true">→</span></a></div>
         </div>
@@ -79,7 +80,7 @@
                 <p class="eyebrow">Pour votre entreprise</p>
                 <h2 id="orvan-examples-title">Nettoyage, courses, tournée :<br><em>ce ne sont que des exemples.</em></h2>
                 <p>Les missions d’ORVAN servent à montrer une mécanique : une demande claire, un prix annoncé avant d’agir, un paiement sans surprise et un suivi sans compte à créer. Nous adaptons ces mêmes briques à votre métier, à votre nom et selon vos règles.</p>
-                <div class="project-links"><a class="inline-link" href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt public de preuves <span aria-hidden="true">↗</span></a><a class="inline-link" href="{{ route('offers.founder') }}">Voir l’Édition Fondateur <span aria-hidden="true">→</span></a></div>
+                <div class="project-links"><a class="inline-link" href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt public de preuves <span aria-hidden="true">↗</span></a><a class="inline-link" href="{{ route('offers.founder') }}">Voir l’Édition Fondateur <span aria-hidden="true">→</span></a></div>
             </div>
         </div>
     </section>

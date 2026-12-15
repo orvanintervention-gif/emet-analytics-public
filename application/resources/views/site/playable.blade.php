@@ -32,7 +32,7 @@
             <div class="section-heading"><p class="eyebrow">Tout fait ou sur mesure ?</p><h2 id="playable-choice-title">Quand une solution simple suffit.</h2><p>{{ $playable['enough'] }}</p><p>{{ $playable['real_world'] }}</p></div>
             <div class="project-actions">
                 <a class="button button-gold" href="{{ $related['url'] }}">Voir aussi : {{ $related['label'] }}</a>
-                <a class="button button-outline" href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a>
+                <a class="button button-outline" href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </section>

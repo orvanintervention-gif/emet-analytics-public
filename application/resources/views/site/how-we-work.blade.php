@@ -58,6 +58,7 @@
             <p class="eyebrow">Comment on travaille</p>
             <h1>Six étapes, et à chacune, ce que vous recevez.</h1>
             <p class="page-lead">Du premier échange à la maintenance, vous savez à chaque étape ce que nous faisons, ce que vous recevez et combien de temps cela prend. Le prix et le calendrier sont écrits dans le devis, avant que vous signiez.</p>
+            @include('site.partials.author-line', ['prefix' => 'Méthode conçue par'])
             <div class="project-actions"><a class="button button-gold" href="{{ route('requests.create.project') }}">Décrire mon projet</a><a class="inline-link" href="{{ route('projects.orvan.figures') }}">Voir ORVAN en chiffres <span aria-hidden="true">→</span></a></div>
         </div>
     </section>
@@ -146,7 +147,7 @@
                 </ul>
             </article>
         </div>
-        <p class="how-ai-proof">C’est ainsi que nous avons construit ORVAN, qui tourne depuis juin 2026 (sa version actuelle depuis le 09/08/2026), et Martha, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026). <a class="inline-link" href="{{ route('projects.orvan.figures') }}">Voir les chiffres d’ORVAN <span aria-hidden="true">→</span></a></p>
+        <p class="how-ai-proof">C’est ainsi que nous avons construit ORVAN, qui tourne depuis juin 2026 (sa version actuelle depuis le 09/08/2026), et Martha, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026). <a class="inline-link" href="{{ route('projects.orvan.figures') }}">Voir les chiffres d’ORVAN <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="section section-surface" aria-labelledby="how-faq-title">

@@ -13,10 +13,10 @@ class MarthaStatusTest extends TestCase
     public function test_martha_is_presented_with_a_true_and_positive_status(): void
     {
         $this->get('/martha')->assertOk()
-            ->assertSee('Martha est en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026), en développement actif : de nouvelles fonctions arrivent chaque semaine.', false);
+            ->assertSee('Martha est en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026), en développement actif : de nouvelles fonctions arrivent chaque semaine.', false);
     }
 
-    /** Première mise en production IONOS vérifiée le 06/09/2026 (journal de Martha) ; dernière mise en ligne le 13/12/2026 (CHIFFRES_VERIFIES.md, version 27b652d). */
+    /** Première mise en production IONOS vérifiée le 06/09/2026 (journal de Martha) ; dernière mise en ligne le 15/12/2026 (CHIFFRES_VERIFIES.md, version 004027a). */
     public function test_the_production_date_of_martha_is_the_verified_one_everywhere(): void
     {
         $this->seed();
@@ -31,13 +31,13 @@ class MarthaStatusTest extends TestCase
         }
     }
 
-    /** Chiffres de Martha : seule source, CHIFFRES_VERIFIES.md (comptage du 13/12/2026). Les anciens chiffres ne doivent plus revenir. */
+    /** Chiffres de Martha : seule source, CHIFFRES_VERIFIES.md (lignes au 13/12/2026, tests au 15/12/2026). Les anciens chiffres ne doivent plus revenir. */
     public function test_martha_figures_are_the_verified_ones_and_old_figures_are_gone(): void
     {
         $this->seed();
         $martha = str_replace("\u{00A0}", ' ', html_entity_decode((string) $this->get('/martha')->assertOk()->getContent(), ENT_QUOTES, 'UTF-8'));
         $this->assertStringContainsString('environ 299 000 lignes, tests compris : environ 133 000 pour le moteur', $martha);
-        $this->assertStringContainsString('4 056 tests automatiques : 4 028 réussis, 28 ignorés, aucun échec', $martha);
+        $this->assertStringContainsString('4 105 tests automatiques : 4 075 réussis, 30 ignorés, aucun échec', $martha);
 
         $old = '/104[\s\x{00A0}]?259|104[\s\x{00A0}]?000|3[\s\x{00A0}]?650 tests|3[\s\x{00A0}]?700 tests|200 modules|92 modules|en ligne depuis le 30\/11|production depuis le 28\/11/u';
         foreach (['/', '/martha', '/realisations', '/realisations/martha', '/tarifs', '/comment-on-travaille', '/orvan'] as $url) {

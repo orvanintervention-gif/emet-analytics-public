@@ -54,7 +54,7 @@ class HowWeWorkTest extends TestCase
         $this->assertStringContainsString('Votre première question reçoit une réponse écrite sans frais', $page);
         $this->assertStringContainsString('Une sauvegarde et un retour arrière sont prêts avant chaque mise en service.', $page);
         $this->assertStringContainsString('un contrôleur indépendant le relit', $page);
-        $this->assertStringContainsString('Martha, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026)', $page);
+        $this->assertStringContainsString('Martha, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026)', $page);
         $this->assertStringContainsString('ORVAN, qui tourne depuis juin 2026', $page);
         $this->assertStringContainsString('plateforme agréée par l’administration fiscale', $page);
         $this->assertSame(8, substr_count((string) $this->get('/comment-on-travaille')->getContent(), '<details class="how-faq-item">'));

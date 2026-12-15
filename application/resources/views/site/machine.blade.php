@@ -11,6 +11,7 @@
         <p class="eyebrow">Filmé sur de vrais chantiers, du 30 novembre au 15 décembre 2026</p>
         <h1>La machine du cerveau</h1>
         <p class="page-lead">L’environnement de travail du fondateur d’ÉMET Analytics, filmé tel qu’il tourne. Regardez la vidéo, ou lisez son récapitulatif écrit, scène par scène, juste en dessous.</p>
+        @include('site.partials.author-line', ['prefix' => 'Environnement conçu par'])
     </section>
     <section class="section shell machine-section">
         @include('site.partials.machine-video', ['headingLevel' => 2, 'videoId' => 'machine'])

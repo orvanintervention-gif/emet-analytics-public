@@ -24,7 +24,7 @@ class SoberOrvanClaimsTest extends TestCase
             }
             $text = html_entity_decode(strip_tags((string) $response->assertOk()->getContent()), ENT_QUOTES, 'UTF-8');
 
-            $this->assertDoesNotMatchRegularExpression('/vrais? clients|clients? réels|des centaines|des milliers de clients|témoignages?|ils nous font confiance|en activité|(?<!mise )en production(?! depuis septembre 2026 \(dernière mise en ligne le 13\/12\/2026\))/iu', $text, $url);
+            $this->assertDoesNotMatchRegularExpression('/vrais? clients|clients? réels|des centaines|des milliers de clients|témoignages?|ils nous font confiance|en activité|(?<!mise )en production(?! depuis septembre 2026 \(dernière mise en ligne le 15\/12\/2026\))/iu', $text, $url);
         }
 
         $this->get('/')->assertSee('la plateforme de services que nous avons construite et qui tourne en ligne');

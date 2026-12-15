@@ -23,7 +23,7 @@ class LabCalculatorLinksTest extends TestCase
         $home = (string) $this->get('/')->assertOk()->getContent();
         $this->assertDoesNotMatchRegularExpression('~href="[^"]*/lab(?:/|"|\?|#)~i', $home);
         $this->assertStringContainsString('https://orvan-intervention.fr/', $home);
-        $this->assertStringContainsString('https://github.com/orvanintervention-gif/preuves-techniques', $home);
+        $this->assertStringContainsString('https://github.com/sasha-bellalou/preuves-techniques', $home);
 
         $this->get('/lab')->assertStatus(302)->assertRedirect(route('projects.orvan.figures'));
         $this->get('/lab/calculateur')->assertStatus(302)->assertRedirect(route('projects.orvan.figures'));

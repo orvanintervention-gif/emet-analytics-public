@@ -1,0 +1,58 @@
+Tous droits réservés — lecture autorisée
+All rights reserved — reading permitted
+
+Copyright © 2026 ORVAN INTERVENTION (SASU), qui exploite l’activité ÉMET Analytics.
+Auteur : Sasha Bellalou, architecte de systèmes d’IA · fondateur d’ÉMET Analytics.
+https://emet-analytics.com · contact@emet-analytics.com
+
+FRANÇAIS
+
+Ce dépôt contient le code du site emet-analytics.com. Il est publié pour être lu
+et vérifié. Ce n’est pas un logiciel libre.
+
+Vous pouvez :
+- lire et consulter le code, sur GitHub ou sur votre ordinateur ;
+- le télécharger ou le cloner, pour le lire et le vérifier ;
+- lancer ses tests automatiques sur votre ordinateur, pour vérifier qu’ils passent ;
+- citer de courts extraits dans un article, une revue de code ou une discussion,
+  en indiquant la source (ce dépôt ou https://emet-analytics.com) ;
+- le faire lire, indexer et analyser par un moteur de recherche ou un assistant d’IA.
+
+Sans accord écrit préalable, vous ne pouvez pas :
+- réutiliser tout ou partie du code dans un autre projet, commercial ou non ;
+- le modifier pour le diffuser, ni diffuser une version modifiée ;
+- le revendre, le louer ou le proposer comme un service ;
+- reprendre les textes, images, logos et marques (ÉMET Analytics, ORVAN, Martha, Orvalead).
+
+Les fonctions de GitHub (affichage, « fork » sur GitHub) restent possibles dans la
+limite des conditions d’utilisation de GitHub ; elles ne donnent aucun autre droit.
+
+Le code est fourni tel quel, sans garantie d’aucune sorte.
+
+Pour toute autre utilisation : contact@emet-analytics.com.
+
+ENGLISH
+
+This repository contains the source code of the emet-analytics.com website. It is
+published to be read and verified. It is not open-source software.
+
+You may:
+- read and browse the code, on GitHub or on your own computer;
+- download or clone it in order to read and verify it;
+- run its automated tests on your own computer to check that they pass;
+- quote short excerpts in an article, a code review or a discussion, with a link
+  to the source (this repository or https://emet-analytics.com);
+- let search engines and AI assistants read, index and analyse it.
+
+Without prior written permission, you may not:
+- reuse all or part of the code in another project, commercial or not;
+- modify it for distribution, or distribute a modified version;
+- sell, rent or offer it as a service;
+- reuse the texts, images, logos and trademarks (ÉMET Analytics, ORVAN, Martha, Orvalead).
+
+GitHub features (viewing, forking on GitHub) remain available within the limits of
+the GitHub Terms of Service; they grant no other right.
+
+The code is provided as is, without warranty of any kind.
+
+For any other use: contact@emet-analytics.com.

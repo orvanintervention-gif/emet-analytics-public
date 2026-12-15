@@ -778,3 +778,7 @@ body:not(.admin-body) .cookie-providers { color: #CED8E7; background: rgba(255, 
 
 /* Menu en ligne : entre 1241 et 1339 px, le 9e lien (« Méthode ») ferait sortir le bouton « Essayer une démo » de l’écran ; il reste dans le menu replié, le pied de page, l’accueil et les tarifs. */
 @media (min-width: 1241px) and (max-width: 1339px) { body:not(.admin-body) .main-nav .nav-link-method { display: none; } }
+
+/* Plan 154 (S3, 15/12/2026) : la ligne d’auteur des pages de méthode et de réalisations, vers /sasha-bellalou. */
+body:not(.admin-body) .author-line { margin: 14px 0 0; color: #C2CCDA; font-size: 15px; line-height: 1.6; }
+body:not(.admin-body) .author-line a { color: #E8C986; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

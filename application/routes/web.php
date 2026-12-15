@@ -81,6 +81,8 @@ Route::get('/demander-un-rappel', [SiteController::class, 'callback'])->name('ca
 Route::post('/estimateur/apercu', [PublicRequestController::class, 'previewEstimate'])->middleware('throttle:public-requests')->name('estimates.preview');
 Route::get('/contact', [SiteController::class, 'page'])->defaults('slug', 'contact')->name('pages.contact');
 Route::get('/qui-sommes-nous', [SiteController::class, 'page'])->defaults('slug', 'qui-sommes-nous')->name('pages.about');
+// Plan 154 (S2, 15/12/2026) : la page de la personne, avec ses données structurées (ProfilePage + Person).
+Route::get('/sasha-bellalou', [SiteController::class, 'sashaBellalou'])->name('pages.sasha');
 Route::get('/assistant-emet/historique', [EmetAssistantController::class, 'historyForVisitor'])
     ->middleware('throttle:emet-assistant-history')->name('assistant.history');
 Route::post('/assistant-emet/messages', [EmetAssistantController::class, 'message'])

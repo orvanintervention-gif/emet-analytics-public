@@ -16,7 +16,7 @@
             @if (\App\Support\LabTools::isReleased('aides'))
                 <p><a class="button button-outline" href="{{ route('pages.digital-aids.simulator') }}">Trier les aides en trois questions</a></p>
             @endif
-            <div class="project-actions"><a class="button button-gold" href="{{ route('projects.orvan.figures') }}">Voir ORVAN en chiffres</a><a class="inline-link" href="https://github.com/orvanintervention-gif/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a></div>
+            <div class="project-actions"><a class="button button-gold" href="{{ route('projects.orvan.figures') }}">Voir ORVAN en chiffres</a><a class="inline-link" href="https://github.com/sasha-bellalou/preuves-techniques" target="_blank" rel="noopener">Consulter le dépôt de preuves <span aria-hidden="true">↗</span></a></div>
         </div>
     </section>
     <section class="section shell digital-aids-rule" aria-labelledby="aids-rule-title">

@@ -41,7 +41,7 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=20261103-starfield-site-1">
     <link rel="stylesheet" href="{{ asset('css/case-studies.css') }}?v=20261129-jouables-1">
-    <link rel="stylesheet" href="{{ asset('css/emet-visual-refresh.css') }}?v=20261129-methode-1">
+    <link rel="stylesheet" href="{{ asset('css/emet-visual-refresh.css') }}?v=20261215-auteur-1">
     <link rel="stylesheet" href="{{ asset('css/lab.css') }}?v=20261126-lab-25">
     <link rel="stylesheet" href="{{ asset('css/cosmos.css') }}?v=20261129-audit-1">
     @if (! empty($organizationJsonLd))
@@ -49,6 +49,7 @@
             $organizationData = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Organization',
+                '@id' => url('/').'#organization',
                 'name' => 'ÉMET Analytics',
                 'alternateName' => 'EMET Analytics',
                 'url' => url('/'),
@@ -56,6 +57,9 @@
                 'email' => 'contact@emet-analytics.com',
                 'areaServed' => ['@type' => 'Country', 'name' => 'France'],
                 'description' => 'Applications de gestion sur mesure pour les petites entreprises : demandes clients, devis, planning, suivi des interventions. Partout en France, à distance.',
+                // Plan 154 (S2, 15/12/2026) : le fondateur, relié à sa page /sasha-bellalou et à ses données Person.
+                'founder' => \App\Support\FounderProfile::personReference(),
+                'sameAs' => [\App\Support\FounderProfile::COMPANY_LINKEDIN],
             ];
         @endphp
         <script type="application/ld+json">{!! json_encode($organizationData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
@@ -116,6 +120,7 @@
             @if (filled($siteSettings['phone'] ?? null))<a href="tel:{{ preg_replace('/[^+0-9]/', '', $siteSettings['phone']) }}">{{ $siteSettings['phone'] }}</a>@endif
             <nav class="footer-links" aria-label="Pages utiles et informations">
                 <a href="{{ route('pages.about') }}">Qui est derrière ÉMET</a>
+                <a href="{{ route('pages.sasha') }}">Sasha Bellalou, fondateur</a>
                 <a href="{{ route('pages.method') }}">Comment on travaille</a>
                 <a href="{{ route('pages.autonomy') }}">Hébergement et transmission</a>
                 <a href="{{ route('pages.privacy') }}">Confidentialité</a>

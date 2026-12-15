@@ -7,10 +7,11 @@ use App\Models\EstimatorQuestion;
 use App\Models\Project;
 use App\Models\Solution;
 use App\Support\FounderPricing;
+use App\Support\FounderProfile;
 use App\Support\LabTools;
 use App\Support\NeedPages;
-use App\Support\PlayablePages;
 use App\Support\PhoneAvailability;
+use App\Support\PlayablePages;
 use App\Support\PublicSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -189,6 +190,15 @@ class SiteController extends Controller
     public function martha(): View
     {
         return view('site.martha');
+    }
+
+    /** Plan 154 (S2, 15/12/2026) : qui est Sasha Bellalou, ce qu'il a construit et comment le vérifier. Chiffres de CHIFFRES_VERIFIES.md. */
+    public function sashaBellalou(): View
+    {
+        return view('site.sasha-bellalou', [
+            'metaTitle' => FounderProfile::FORMULA,
+            'metaDescription' => 'Sasha Bellalou conçoit des systèmes d’IA pour les entreprises et les fait construire par une équipe d’agents IA de trois fournisseurs. Réalisations : ORVAN et Martha, en ligne, et Orvalead.',
+        ]);
     }
 
     /** Orvalead, outil de prospection B2B construit par ÉMET : code privé, captures du mode démo, chiffres de CHIFFRES_VERIFIES.md. */
@@ -431,7 +441,7 @@ class SiteController extends Controller
                 'cta' => 'Parler de vos outils', 'cta_route' => 'requests.create.project',
             ],
             'environnement-ia' => [
-                'title' => 'Environnement IA professionnel', 'eyebrow' => 'Des outils IA encadrés pour votre équipe', 'meta_description' => 'Vos outils IA encadrés : comptes, accès, règles et validations humaines adaptés à votre équipe. ÉMET définit avec vous les outils et les usages.',
+                'title' => 'Environnement IA professionnel', 'eyebrow' => 'Des outils IA encadrés pour votre équipe', 'author' => 'Environnements conçus par', 'meta_description' => 'Vos outils IA encadrés : comptes, accès, règles et validations humaines adaptés à votre équipe. ÉMET définit avec vous les outils et les usages.',
                 'description' => 'Mettez vos outils IA au service du travail quotidien, avec des comptes, des accès, des règles et des validations adaptés à votre équipe. ÉMET définit avec vous les outils concernés et les usages à mettre en place.',
                 'sections' => [
                     ['title' => 'Ce qui peut être étudié', 'items' => ['Configuration des comptes et de l’espace de travail', 'Gestion des accès et permissions', 'Connexion aux outils de l’entreprise', 'Paramétrage d’assistants spécialisés', 'Scripts et automatisations bornées', 'Règles de validation humaine', 'Tests, formation et documentation']],
@@ -533,7 +543,7 @@ class SiteController extends Controller
                 'cta' => 'Contacter ÉMET', 'cta_route' => 'pages.contact',
             ],
             'qui-sommes-nous' => [
-                'title' => 'Qui est derrière ÉMET', 'eyebrow' => 'Le fondateur', 'meta_title' => 'Qui est derrière ÉMET : le fondateur | ÉMET Analytics', 'meta_description' => 'ÉMET Analytics a été fondé à Tourves, dans le Var, par Sasha Bellalou. Avant de construire pour d’autres entreprises, ÉMET a construit ORVAN et Martha.',
+                'title' => 'Qui est derrière ÉMET', 'eyebrow' => 'Le fondateur', 'author' => 'Écrit par', 'meta_title' => 'Qui est derrière ÉMET : le fondateur | ÉMET Analytics', 'meta_description' => 'ÉMET Analytics a été fondé à Tourves, dans le Var, par Sasha Bellalou. Avant de construire pour d’autres entreprises, ÉMET a construit ORVAN et Martha.',
                 'description' => 'Je m’appelle Sasha Bellalou. ÉMET Analytics, c’est moi, à Tourves, dans le Var. Avant de construire des applications pour d’autres entreprises, j’en ai construit pour la mienne.',
                 'sections' => [
                     ['title' => 'ORVAN Intervention : l’entreprise qui a tout déclenché', 'text' => 'J’ai créé ORVAN Intervention, une entreprise de missions locales dans le Var : nettoyage, courses, livraisons, transport. Pour la faire tourner, j’ai construit le système qui la pilote de bout en bout.', 'items' => [
@@ -551,7 +561,7 @@ class SiteController extends Controller
                         'Au comptage du 14/12/2026, son code compte environ 41 500 lignes, et plus de 1 000 tests automatiques vérifient l’ensemble ; pendant la bascule, des tests ont aussi comparé la nouvelle version au comportement exact de l’ancienne.',
                     ]],
                     ['title' => 'Martha : piloter toute une entreprise depuis une conversation', 'items' => [
-                        'Martha est née du même besoin, en plus large. C’est une application de gestion agentique, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif : environ 299 000 lignes, code et tests compris, dont environ 133 000 pour le moteur, et 4 056 tests automatiques (comptage du 13/12/2026). Elle est construite sur Node.js, TypeScript et PostgreSQL.',
+                        'Martha est née du même besoin, en plus large. C’est une application de gestion agentique, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif : environ 299 000 lignes, code et tests compris, dont environ 133 000 pour le moteur (comptage du 13/12/2026), et 4 105 tests automatiques (suite complète du 15/12/2026). Elle est construite sur Node.js, TypeScript et PostgreSQL.',
                         'Elle compte six espaces métier : pilotage et décisions ; clients, ventes et commandes ; projets ; finance ; équipe et calendrier ; documents et connaissances. Des modules spécialisés s’y ajoutent selon les besoins : achats, stock, fabrication, qualité, logistique, maintenance, ressources humaines.',
                         'L’IA de Martha ne fait pas n’importe quoi. Elle retrouve seulement le contexte auquel elle a droit, appelle une fonction définie, et passe par les droits, les budgets et les confirmations. Chaque opération est enregistrée dans un journal qu’on ne peut pas effacer.',
                         'Elle distingue toujours une réponse, une proposition et une action réellement faite.',

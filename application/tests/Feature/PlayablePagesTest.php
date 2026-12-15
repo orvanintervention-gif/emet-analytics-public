@@ -30,7 +30,7 @@ class PlayablePagesTest extends TestCase
             $html = (string) $this->get('/exemples/'.$slug)->assertOk()->getContent();
             $this->assertStringContainsString('data-playable-demo="'.$slug.'"', $html, $slug);
             $this->assertStringContainsString($page['rule'], html_entity_decode($html, ENT_QUOTES, 'UTF-8'), $slug);
-            $this->assertStringContainsString('href="https://github.com/orvanintervention-gif/preuves-techniques"', $html, $slug);
+            $this->assertStringContainsString('href="https://github.com/sasha-bellalou/preuves-techniques"', $html, $slug);
             $this->assertDoesNotMatchRegularExpression('~href="[^"]*/lab(?:/|"|\?|#)~i', $html, $slug);
         }
         $sitemap = (string) $this->get('/sitemap.xml')->getContent();

@@ -1,13 +1,14 @@
 @extends('layouts.site')
 
 @section('content')
-@php($page = ['title' => 'Martha, l’application de gestion agentique | ÉMET Analytics', 'description' => 'Martha, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif : conversations IA, données, équipes, projets, finances et opérations.'])
+@php($page = ['title' => 'Martha, l’application de gestion agentique | ÉMET Analytics', 'description' => 'Martha, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif : conversations IA, données, équipes, projets, finances et opérations.'])
 <main id="contenu" class="content-page martha-page">
     <section class="page-hero shell project-feature-hero martha-feature-hero">
         <div class="project-feature-copy">
             <p class="eyebrow">Produit métier ÉMET · application réelle</p>
             <h1>Un produit métier pour relier les opérations d’une entreprise.</h1>
-            <p class="page-lead">Martha est une application de gestion agentique, conçue comme un produit pour les entreprises, en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026) et en développement actif. Martha est un produit ÉMET distinct, destiné à être commercialisé séparément. Il n’est ni livré ni inclus dans l’Édition Fondateur, qui en reprend uniquement la base d’interface conversationnelle. Sa conversation sert de point d’entrée vers un environnement de travail qui relie informations, espaces métier et opérations autorisées.</p>
+            <p class="page-lead">Martha est une application de gestion agentique, conçue comme un produit pour les entreprises, en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026) et en développement actif. Martha est un produit ÉMET distinct, destiné à être commercialisé séparément. Il n’est ni livré ni inclus dans l’Édition Fondateur, qui en reprend uniquement la base d’interface conversationnelle. Sa conversation sert de point d’entrée vers un environnement de travail qui relie informations, espaces métier et opérations autorisées.</p>
+            @include('site.partials.author-line', ['prefix' => 'Conçue par'])
             <p>Elle possède son interface, son serveur, ses données et ses règles d’accès. Martha est un produit distinct d’ORVAN, conçu pour répondre à des besoins plus larges de pilotage d’entreprise. Ses fonctions et ses connexions s’enrichissent régulièrement.</p>
             <div class="project-actions"><a class="button button-gold" href="https://martha.emet-analytics.com/" target="_blank" rel="noopener">Ouvrir Martha <span aria-hidden="true">↗</span></a><span>En production · en développement actif</span></div>
             <p class="offer-disclaimer">« Ouvrir Martha » mène à l’écran de connexion de l’application. Un compte de démonstration en lecture seule (données fictives, chat et actions désactivés) y est proposé.</p>
@@ -88,8 +89,8 @@
             <div class="martha-status-panel">
                 <p class="eyebrow">Où en est Martha · comptage du 13/12/2026</p>
                 <h2 id="martha-status-title">En production depuis septembre 2026,<br><em>en développement actif.</em></h2>
-                <p>Martha n’est pas un outil réservé à l’équipe ÉMET : c’est un produit logiciel à part entière, pensé pour les entreprises. Au comptage du 13/12/2026, son code compte environ 299 000 lignes, tests compris : environ 133 000 pour le moteur, 59 000 pour l’interface et 107 000 pour les tests. Sa suite complète compte 4 056 tests automatiques : 4 028 réussis, 28 ignorés, aucun échec. Chaque réponse de l’IA passe par un exécutant et un contrôleur : seule la réponse relue s’affiche.</p>
-                <p><strong>Martha est en production depuis septembre 2026 (dernière mise en ligne le 13/12/2026), en développement actif : de nouvelles fonctions arrivent chaque semaine.</strong></p>
+                <p>Martha n’est pas un outil réservé à l’équipe ÉMET : c’est un produit logiciel à part entière, pensé pour les entreprises. Au comptage du 13/12/2026, son code compte environ 299 000 lignes, tests compris : environ 133 000 pour le moteur, 59 000 pour l’interface et 107 000 pour les tests. Sa suite complète du 15/12/2026 compte 4 105 tests automatiques : 4 075 réussis, 30 ignorés, aucun échec. Chaque réponse de l’IA passe par un exécutant et un contrôleur : seule la réponse relue s’affiche.</p>
+                <p><strong>Martha est en production depuis septembre 2026 (dernière mise en ligne le 15/12/2026), en développement actif : de nouvelles fonctions arrivent chaque semaine.</strong></p>
             </div>
         </div>
     </section>

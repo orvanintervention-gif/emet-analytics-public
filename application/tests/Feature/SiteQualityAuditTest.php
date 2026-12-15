@@ -12,7 +12,7 @@ class SiteQualityAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const PAGES = ['/', '/tarifs', '/application-emet', '/sur-mesure', '/immersion-emet', '/realisations', '/realisations/orvalead', '/martha', '/orvan-en-chiffres', '/questions-frequentes', '/conditions-commerciales', '/qui-sommes-nous', '/contact', '/autonomie'];
+    private const PAGES = ['/', '/tarifs', '/application-emet', '/sur-mesure', '/immersion-emet', '/realisations', '/realisations/orvalead', '/martha', '/orvan-en-chiffres', '/questions-frequentes', '/conditions-commerciales', '/qui-sommes-nous', '/contact', '/autonomie', '/sasha-bellalou'];
 
     private const FORMULA = 'À la mise en production, vous recevez le code de votre application et tous les accès nécessaires, et on vous apprend à la faire évoluer avec l’IA.';
 
@@ -79,8 +79,8 @@ class SiteQualityAuditTest extends TestCase
         $text = $this->visibleText('/');
 
         $this->assertStringContainsString('STUDIO D’INGÉNIERIE LOGICIELLE IA-NATIVE', $text);
-        $this->assertStringContainsString('4 056 tests automatiques · environ 299 000 lignes', str_replace("\u{00A0}", ' ', $text));
-        $this->assertStringContainsString('En production depuis septembre 2026 (dernière mise en ligne le 13/12/2026), en développement actif', $text);
+        $this->assertStringContainsString('4 105 tests automatiques · environ 299 000 lignes', str_replace("\u{00A0}", ' ', $text));
+        $this->assertStringContainsString('En production depuis septembre 2026 (dernière mise en ligne le 15/12/2026), en développement actif', $text);
         $this->assertStringContainsString('elle tourne depuis juin 2026 ; sa version actuelle depuis le 09/08/2026', $text);
         $this->assertStringContainsString('ORVAN tourne depuis juin 2026 ; sa version actuelle depuis le 09/08/2026', $text);
         $this->assertStringNotContainsString('en ligne depuis le 08/10/2026', $text);
