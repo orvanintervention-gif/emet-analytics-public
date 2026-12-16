@@ -1,0 +1,74 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests PHP et JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: application
+
+    env:
+      APP_ENV: testing
+      APP_DEBUG: "false"
+      APP_URL: http://localhost
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
+      DB_URL: ""
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      # Le test de Martha utilise uniquement un éventuel code disponible dans la copie.
+      MARTHA_CORE_PATH: tests/fixtures/martha-core
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Installer PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          extensions: curl, dom, fileinfo, intl, mbstring, pdo_sqlite, xml, xmlwriter, zip
+          coverage: none
+
+      - name: Préparer l’environnement de test et sa clé aléatoire
+        run: |
+          # Laravel choisit ce fichier vide avec APP_ENV=testing.
+          (set -o noclobber; : > .env.testing)
+          php -r 'printf("APP_KEY=base64:%s\n", base64_encode(random_bytes(32)));' >> "$GITHUB_ENV"
+
+      - name: Installer les dépendances (composer.lock)
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Tests PHP (Laravel / PHPUnit)
+        run: php artisan test
+
+      - name: Installer Node 26
+        uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Tests JS (node:test)
+        run: node --test "tests/js/**/*.test.mjs"

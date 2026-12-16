@@ -1,5 +1,7 @@
 # ÉMET Analytics — code source du site
 
+[![Tests](https://github.com/sasha-bellalou/emet-analytics-public/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/sasha-bellalou/emet-analytics-public/actions/workflows/tests.yml)
+
 Ce dépôt contient le code de l’application qui fait tourner le site **https://emet-analytics.com** :
 le site public d’ÉMET Analytics (studio d’ingénierie logicielle) et son espace de gestion privé.
 
